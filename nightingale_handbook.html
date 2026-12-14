@@ -1,0 +1,2201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nightingale Dungeon — Three-Volume Field Library</title>
+  <style>
+/* Nightingale Dungeon — Three-Volume Field Library (100% Offline, Fixed-Size Book Spreads) */
+:root {
+  --desk-vignette: radial-gradient(ellipse at center, #382c22 0%, #19130e 100%);
+  --leather: #3d2019;
+  --leather-edge: #21100b;
+  --leather-stitch: rgba(212, 175, 114, 0.34);
+
+  --paper: #f3e8d2;
+  --paper-alt: #eadbc0;
+  --paper-box: #efe2c8;
+  --paper-edge-shadow: inset 0 0 40px rgba(96, 68, 36, 0.22);
+
+  --ink: #271c13;
+  --ink-soft: #594533;
+  --ink-faint: #846d55;
+
+  --crimson: #7e1f1b;
+  --crimson-soft: rgba(126, 31, 27, 0.09);
+  --gold: #8d6522;
+  --rule: #b89e76;
+  --rule-strong: #876942;
+
+  --tab-bg: #e5d2b0;
+  --tab-active: #f3e8d2;
+  --ribbon: #8b201c;
+  --ribbon-dark: #5e1310;
+
+  --cmd-bg: #e8dac0;
+  --cmd-border: #a58b63;
+}
+
+/* Volume Leather Bindings */
+.leather-cover.binding-primer {
+  --leather: #1f3728;
+  --leather-edge: #112017;
+  --ribbon: #28593d;
+  --ribbon-dark: #173624;
+}
+
+.leather-cover.binding-codex {
+  --leather: #3f1f18;
+  --leather-edge: #220f0b;
+  --ribbon: #8b201c;
+  --ribbon-dark: #5e1310;
+}
+
+.leather-cover.binding-bestiary {
+  --leather: #1e273a;
+  --leather-edge: #101622;
+  --ribbon: #2f4369;
+  --ribbon-dark: #1b2842;
+}
+
+body.candlelit {
+  --desk-vignette: radial-gradient(ellipse at center, #1c1612 0%, #090706 100%);
+  --leather-stitch: rgba(204, 160, 92, 0.24);
+
+  --paper: #1f1a15;
+  --paper-alt: #181410;
+  --paper-box: #26201a;
+  --paper-edge-shadow: inset 0 0 46px rgba(0, 0, 0, 0.55);
+
+  --ink: #e8dcc8;
+  --ink-soft: #b8a78e;
+  --ink-faint: #877660;
+
+  --crimson: #cf564e;
+  --crimson-soft: rgba(207, 86, 78, 0.12);
+  --gold: #cf9e4a;
+  --rule: #463a2c;
+  --rule-strong: #6d583e;
+
+  --tab-bg: #2a231c;
+  --tab-active: #1f1a15;
+
+  --cmd-bg: #2a231b;
+  --cmd-border: #5a4834;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--desk-vignette);
+  color: var(--ink);
+  font-family: Georgia, "Palatino Linotype", "Book Antiqua", Palatino, serif;
+  line-height: 1.5;
+  padding: 14px 14px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+/* Desk Bar & 3-Volume Book Shelf Switcher */
+.desk-bar {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 12px;
+  color: #c8b89d;
+}
+
+.shelf-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.book-spine-btn {
+  background: rgba(255, 245, 225, 0.06);
+  border: 1px solid rgba(212, 175, 114, 0.28);
+  color: #dfd0b6;
+  padding: 5px 12px;
+  border-radius: 3px;
+  font-size: 12px;
+  cursor: pointer;
+  letter-spacing: 0.02em;
+  transition: all 0.15s ease;
+}
+
+.book-spine-btn:hover {
+  background: rgba(255, 245, 225, 0.12);
+  border-color: rgba(212, 175, 114, 0.55);
+}
+
+.book-spine-btn.active-primer {
+  background: #234631;
+  border-color: #6ea884;
+  color: #f4fff7;
+  font-weight: 600;
+}
+
+.book-spine-btn.active-codex {
+  background: #7e1f1b;
+  border-color: #c9625d;
+  color: #fff6e8;
+  font-weight: 600;
+}
+
+.book-spine-btn.active-bestiary {
+  background: #273552;
+  border-color: #7492c7;
+  color: #f0f5ff;
+  font-weight: 600;
+}
+
+.desk-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+.desk-btn {
+  background: rgba(255, 245, 225, 0.06);
+  border: 1px solid rgba(212, 175, 114, 0.28);
+  color: #e6d7be;
+  padding: 5px 10px;
+  border-radius: 3px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.desk-btn:hover {
+  background: rgba(255, 245, 225, 0.12);
+  border-color: rgba(212, 175, 114, 0.55);
+}
+
+.desk-btn.starred {
+  background: #7e1f1b;
+  border-color: #b4433e;
+  color: #fff6e8;
+}
+
+.desk-search {
+  background: rgba(0, 0, 0, 0.32);
+  border: 1px solid rgba(212, 175, 114, 0.28);
+  color: #efe3cf;
+  padding: 5px 10px;
+  border-radius: 3px;
+  font-size: 12px;
+  width: 195px;
+  outline: none;
+}
+
+.desk-search::placeholder { color: #9c8a72; }
+.desk-search:focus { border-color: #d6a449; }
+
+/* Pinned Bookmarks Strip */
+.bookmark-strip {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto 8px;
+  display: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 11.5px;
+  color: #b8a589;
+}
+
+.bookmark-strip.visible { display: flex; }
+
+.bm-chip {
+  background: rgba(126, 31, 27, 0.28);
+  border: 1px solid rgba(212, 175, 114, 0.35);
+  color: #f0e1c6;
+  padding: 2px 8px;
+  border-radius: 3px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.bm-chip:hover {
+  background: rgba(126, 31, 27, 0.52);
+  border-color: #d6a449;
+}
+
+/* Open Book Stage — Desk Index Rail + Fixed-Size Open Book */
+.book-stage {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+/* Collapsible Left Chapter Index Rail (Desk-toned, horizontal readable titles) */
+.index-rail {
+  width: 220px;
+  flex-shrink: 0;
+  height: 665px;
+  background: rgba(20, 15, 11, 0.72);
+  border: 1px solid rgba(212, 175, 114, 0.24);
+  border-radius: 6px;
+  padding: 14px 10px;
+  display: flex;
+  flex-direction: column;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
+}
+
+.index-rail.collapsed {
+  display: none;
+}
+
+.index-rail-header {
+  padding: 0 6px 10px;
+  border-bottom: 1px solid rgba(212, 175, 114, 0.2);
+  margin-bottom: 8px;
+}
+
+.index-rail-vol {
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #c8a25a;
+  font-weight: 700;
+}
+
+.index-rail-title {
+  font-family: Georgia, serif;
+  font-size: 15px;
+  color: #f0e3cc;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+.index-rail-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-right: 2px;
+}
+
+.index-rail-btn {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 1px solid transparent;
+  border-left: 3px solid transparent;
+  border-radius: 3px;
+  padding: 7px 9px;
+  color: #c7b79e;
+  font-size: 12px;
+  line-height: 1.3;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.index-rail-btn:hover {
+  background: rgba(255, 245, 225, 0.07);
+  color: #f4e9d6;
+}
+
+.index-rail-btn.active {
+  background: rgba(126, 31, 27, 0.32);
+  border-color: rgba(212, 175, 114, 0.26);
+  border-left-color: #d6a449;
+  color: #fff6e8;
+  font-weight: 600;
+}
+
+.index-rail-star {
+  color: #d6a449;
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+.leather-cover {
+  flex: 1;
+  min-width: 0;
+  background: var(--leather);
+  border: 2px solid var(--leather-edge);
+  border-radius: 8px;
+  padding: 12px 13px 14px;
+  box-shadow:
+    0 24px 55px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 1px var(--leather-stitch),
+    inset 0 2px 12px rgba(255, 220, 170, 0.06);
+  position: relative;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.silk-ribbon {
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 22px;
+  height: 48px;
+  background: linear-gradient(90deg, var(--ribbon-dark), var(--ribbon) 45%, var(--ribbon-dark));
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+  z-index: 20;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+
+/* Fixed-size Two-Page Spread: EVERY page in EVERY book is identical width & height */
+.spread {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: 635px;
+  background: var(--paper);
+  border-radius: 3px;
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    -4px 0 0 var(--paper-alt),
+    -7px 0 0 rgba(0, 0, 0, 0.18),
+    4px 0 0 var(--paper-alt),
+    7px 0 0 rgba(0, 0, 0, 0.18);
+}
+
+/* Procedural Offline SVG Paper Grain */
+.spread::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.08;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.9'/%3E%3C/svg%3E");
+  z-index: 2;
+}
+
+/* Center Book Spine / Gutter */
+.spread::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 54px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(38, 24, 12, 0.06) 28%,
+    rgba(24, 14, 6, 0.24) 48%,
+    rgba(15, 8, 3, 0.32) 50%,
+    rgba(24, 14, 6, 0.20) 53%,
+    rgba(38, 24, 12, 0.05) 74%,
+    transparent 100%
+  );
+  z-index: 5;
+}
+
+.page {
+  position: relative;
+  z-index: 3;
+  height: 100%;
+  padding: 26px 32px 20px;
+  box-shadow: var(--paper-edge-shadow);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.page-left { padding-right: 36px; }
+.page-right { padding-left: 36px; }
+
+.page-body {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Protruding Physical Paper Index Tabs */
+.edge-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-top: 16px;
+  margin-left: -2px;
+  z-index: 10;
+}
+
+.edge-tab {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  background: var(--tab-bg);
+  color: var(--ink-soft);
+  border: 1px solid var(--rule-strong);
+  border-left: none;
+  border-radius: 0 5px 5px 0;
+  padding: 7px 6px;
+  font-family: Georgia, serif;
+  font-size: 9.5px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 3px 2px 6px rgba(0, 0, 0, 0.25);
+  transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.edge-tab:hover {
+  transform: translateX(3px);
+  color: var(--ink);
+}
+
+.edge-tab.active {
+  background: var(--tab-active);
+  color: var(--crimson);
+  font-weight: 700;
+  transform: translateX(4px);
+  border-color: var(--crimson);
+}
+
+/* Editorial Typography */
+.kicker {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+h2.chapter-title {
+  margin: 3px 0 5px;
+  font-size: 22px;
+  line-height: 1.15;
+  color: var(--crimson);
+  font-weight: 700;
+}
+
+h3.section-head {
+  margin: 12px 0 6px;
+  font-size: 13.5px;
+  font-variant: small-caps;
+  letter-spacing: 0.08em;
+  color: var(--crimson);
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 2px;
+}
+
+.lead-para::first-letter {
+  float: left;
+  font-size: 40px;
+  line-height: 0.82;
+  padding: 3px 7px 0 0;
+  color: var(--crimson);
+  font-weight: 700;
+}
+
+p { margin: 0 0 8px; font-size: 13px; }
+
+ol.codex-list {
+  margin: 4px 0 2px;
+  padding-left: 19px;
+  font-size: 12.5px;
+}
+
+ol.codex-list li { margin-bottom: 3px; }
+
+.taper-rule {
+  height: 3px;
+  margin: 6px 0 11px;
+  background: linear-gradient(90deg, var(--crimson) 0%, var(--crimson) 55%, transparent 100%);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+/* Discord In-Game Command Badge (ONLY place emojis appear) */
+.cmd {
+  display: inline-block;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: var(--cmd-bg);
+  border: 1px solid var(--cmd-border);
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.codex-box {
+  background: var(--paper-box);
+  border-top: 2px solid var(--crimson);
+  border-bottom: 2px solid var(--crimson);
+  border-left: 1px solid var(--rule);
+  border-right: 1px solid var(--rule);
+  padding: 9px 12px;
+  margin: 8px 0;
+  font-size: 12px;
+}
+
+.codex-box-title {
+  font-variant: small-caps;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+  color: var(--crimson);
+  margin-bottom: 4px;
+  font-size: 12px;
+}
+
+.marginalia {
+  border-left: 2px solid var(--crimson);
+  background: var(--crimson-soft);
+  padding: 7px 10px;
+  margin: 10px 0;
+  font-size: 12px;
+  font-style: italic;
+}
+
+.marginalia strong {
+  font-style: normal;
+  font-variant: small-caps;
+  letter-spacing: 0.06em;
+  color: var(--crimson);
+}
+
+.stamp {
+  display: inline-block;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--crimson);
+  border: 1.5px solid var(--crimson);
+  padding: 1px 6px;
+  border-radius: 2px;
+  transform: rotate(-2deg);
+}
+
+table.codex-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11.5px;
+  margin: 4px 0 8px;
+}
+
+table.codex-table th {
+  text-align: left;
+  font-variant: small-caps;
+  letter-spacing: 0.06em;
+  color: var(--crimson);
+  border-bottom: 1.5px solid var(--rule-strong);
+  padding: 3px 5px;
+}
+
+table.codex-table td {
+  padding: 4px 5px;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+
+.ledger-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 5px 0 7px;
+}
+
+.ledger-btn {
+  background: transparent;
+  border: 1px solid var(--rule-strong);
+  color: var(--ink-soft);
+  font-family: Georgia, serif;
+  font-size: 11px;
+  padding: 3px 7px;
+  cursor: pointer;
+}
+
+.ledger-btn:hover {
+  border-color: var(--crimson);
+  color: var(--ink);
+}
+
+.ledger-btn.active {
+  background: var(--crimson);
+  border-color: var(--crimson);
+  color: #fff6e8;
+}
+
+.outcome-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 12px;
+  margin-top: 6px;
+  font-size: 12px;
+}
+
+.outcome-label {
+  font-size: 9.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--ink-faint);
+}
+
+.outcome-val { font-weight: 700; color: var(--ink); }
+
+/* Bestiary Monster Card */
+.beast-entry {
+  border-bottom: 1px solid var(--rule);
+  padding: 8px 0;
+}
+
+.beast-entry:last-child { border-bottom: none; }
+
+.beast-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--crimson);
+  margin-bottom: 3px;
+}
+
+.beast-meta {
+  font-size: 11px;
+  color: var(--ink-faint);
+  font-style: italic;
+  margin-top: 3px;
+}
+
+/* Page Footer Folio */
+.folio {
+  margin-top: auto;
+  padding-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--ink-faint);
+  border-top: 1px solid var(--rule);
+  flex-shrink: 0;
+}
+
+.page-turn {
+  background: none;
+  border: none;
+  color: var(--crimson);
+  font-family: Georgia, serif;
+  font-size: 11.5px;
+  cursor: pointer;
+  padding: 2px 4px;
+}
+
+.page-turn:hover { text-decoration: underline; }
+
+/* Search Dropdown */
+.search-wrap { position: relative; }
+.search-results {
+  position: absolute;
+  right: 0;
+  top: 30px;
+  width: 340px;
+  max-height: 360px;
+  overflow-y: auto;
+  background: var(--paper);
+  border: 1.5px solid var(--rule-strong);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+  z-index: 60;
+  padding: 5px;
+  display: none;
+  font-family: Georgia, serif;
+}
+
+.search-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--rule);
+  padding: 7px 8px;
+  cursor: pointer;
+  color: var(--ink);
+}
+
+.search-item:last-child { border-bottom: none; }
+.search-item:hover { background: var(--paper-box); }
+.search-item-title { font-weight: 700; color: var(--crimson); font-size: 12px; }
+.search-item-sub { font-size: 11px; color: var(--ink-soft); margin-top: 2px; }
+
+/* Responsive Stack for Mobile / Narrow Windows */
+@media (max-width: 960px) {
+  body { justify-content: flex-start; }
+  .book-stage { flex-direction: column; }
+  .index-rail {
+    width: 100%;
+    height: auto;
+    max-height: 190px;
+  }
+  .spread { grid-template-columns: 1fr; height: auto; }
+  .spread::after, .silk-ribbon { display: none; }
+  .page, .page-left, .page-right { height: auto; padding: 20px 18px; overflow: visible; }
+  .page-left { border-bottom: 2px solid var(--rule-strong); }
+}
+
+  </style>
+</head>
+<body>
+  <div class="desk-bar">
+    <div id="shelf-switcher" class="shelf-switcher"></div>
+    <div class="desk-controls">
+      <div class="search-wrap">
+        <input id="quick-search" class="desk-search" type="text" placeholder="Search all volumes… (Ctrl+K)" oninput="App.doSearch()" onfocus="App.doSearch()" />
+        <div id="search-results" class="search-results"></div>
+      </div>
+      <button id="btn-index" class="desk-btn" onclick="App.toggleIndex()">Hide Index</button>
+      <button id="btn-bookmark" class="desk-btn" onclick="App.toggleBookmark()">☆ Bookmark</button>
+      <button id="theme-btn" class="desk-btn" onclick="App.toggleTheme()">Candlelit</button>
+      <button id="btn-update" class="desk-btn" style="display:none;" onclick="App.checkUpdate()">Update</button>
+    </div>
+  </div>
+
+  <div id="bookmark-strip" class="bookmark-strip"></div>
+
+  <div class="book-stage">
+    <aside id="index-rail" class="index-rail" aria-label="Chapter Index">
+      <div id="index-rail-header" class="index-rail-header"></div>
+      <div id="index-rail-list" class="index-rail-list"></div>
+    </aside>
+    <div id="leather-cover" class="leather-cover binding-primer">
+      <div class="silk-ribbon" aria-hidden="true"></div>
+      <div id="book-spreads"></div>
+    </div>
+  </div>
+
+  <script>
+// Pure structured reference data for Nightingale Dungeon.
+// Edit this file to add new Pacts, Tally Gifts, Monsters, Town levels, Mastery milestones, or Glossary terms.
+// The UI, edge tabs, filters, and instant search automatically update when you run `npm run build:html`.
+
+window.HANDBOOK_DATA = {
+  outcomes: [
+    {
+      id: "bank",
+      label: "Floor 10 Bank",
+      stamp: "Banked",
+      bag: "100% kept",
+      pay: "+67 Bloodstones",
+      tickets: "100% kept (/gacha)",
+      credit: "Counts for Milestones, Bounties & Lessons",
+      note: "Press 🏁 Bank the run on Floor 10. Every path holds 67–250 Bloodstones across its rooms, plus 67 Bloodstones of path pay on banking."
+    },
+    {
+      id: "golden",
+      label: "Golden Amulet",
+      stamp: "Escaped · Banked",
+      bag: "100% kept",
+      pay: "+67 Bloodstones",
+      tickets: "100% kept (/gacha)",
+      credit: "Counts as a banked run",
+      note: "Use 🪬 Escape in any room OUTSIDE a fight (cannot be used in combat or after falling). Unreached floors pay nothing."
+    },
+    {
+      id: "basic_norm",
+      label: "Basic Amulet (Normal)",
+      stamp: "Revived · 50% HP",
+      bag: "35–75% (50–85% Lv 14+)",
+      pay: "Full if later banked",
+      tickets: "Lost (not saved)",
+      credit: "Expedition continues",
+      note: "A 🧿 Basic Amulet revives you at 50% HP and keeps part of your Bloodstones and materials—never tickets or Gu."
+    },
+    {
+      id: "basic_boss",
+      label: "Basic vs. Monarch",
+      stamp: "Banked · No Kill",
+      bag: "35–75% (50–85% Lv 14+)",
+      pay: "None (0)",
+      tickets: "Lost (not saved)",
+      credit: "Banked run only (NOT a Monarch kill)",
+      note: "Reviving against the Thistle Monarch ends the run immediately as a banked run with your kept bag and no path pay."
+    },
+    {
+      id: "flee_boss",
+      label: "Flee Monarch",
+      stamp: "Retreat · Banked",
+      bag: "100% (no Monarch loot)",
+      pay: "+67 Bloodstones",
+      tickets: "50% Starter tickets kept",
+      credit: "Counts as banked & for Lessons; no Relic",
+      note: "Fleeing Floor 10 saves your bag and path pay, forfeiting the Monarch's loot, Relic, and half your Starter tickets."
+    },
+    {
+      id: "forfeit",
+      label: "Fall / Forfeit",
+      stamp: "Lost",
+      bag: "0% (all lost)",
+      pay: "None (0)",
+      tickets: "All lost",
+      credit: "Counts nothing",
+      note: "Dying without a Basic Amulet—or trading, listing, selling, or burning any card in your active party mid-run—forfeits everything."
+    }
+  ],
+
+  traps: [
+    { cmd: "🚶 Step Around", risk: "Always costs some HP", payout: "Half pay" },
+    { cmd: "💪 Force Through", risk: "Pass clean OR take full trap damage", payout: "Full (if clean) / None (if hit)" },
+    { cmd: "🔨 Disarm (Hammer)", risk: "75% / 85% / 95% clean at Tier 1 / 2 / 3", payout: "Always full pay (even on fail)" }
+  ],
+
+  monsters: [
+    { name: "Glow Slime", trick: "No trick. A straightforward starter foe for learning deterministic fights." },
+    { name: "Spiny Thistle", trick: "Hits ignore your defence, and Thorns reflect part of your own hit back at you." },
+    { name: "Wailing Shade", trick: "Wails, takes a quiet round, then unleashes Scream—a very heavy hit." },
+    { name: "Misty Lurker", trick: "Mist weakens your next hit and strengthens its own next hit." },
+    { name: "Swamp Mutant", trick: "Regrows (heals itself). Landing a weak-weapon hit on that round stops the heal." }
+  ],
+
+  stances: [
+    { cmd: "⚖️ Balanced", effect: "Even exchange — no change either way", artTier: "Tier 1 weapon (Iron)" },
+    { cmd: "💢 Aggressive", effect: "Hit harder, take more damage", artTier: "Tier 2 weapon (Tempered)" },
+    { cmd: "🧱 Guarded", effect: "Hit softer; heavy hits hurt far less", artTier: "Tier 3 weapon (Obsidian)" }
+  ],
+
+  pacts: [
+    { name: "Rich Veins", cat: "veins", desc: "More veins in Corridors, Chests, and Reliquaries." },
+    { name: "Prospector", cat: "veins", desc: "+60% Crystal, Coal, Blood Core, and Obsidian Ore from veins." },
+    { name: "Woodcutter", cat: "veins", desc: "Axe veins pay +80%." },
+    { name: "Trophy Hunter", cat: "veins", desc: "Monster and Monarch drops ×2.5." },
+    { name: "Reliquary Key", cat: "veins", desc: "More Reliquaries, richer inside (a Lockpick is still needed)." },
+    { name: "Ticket Scent", cat: "tickets", desc: "+2 Starter tickets per banked run." },
+    { name: "Altar's Call", cat: "tickets", desc: "Guarantees an Altar on floors 4–7; +1 Starter ticket there." },
+    { name: "Trader's Trail", cat: "tickets", desc: "Announces an Altar on the floor; Chest exits are marked ✨." },
+    { name: "Merchant's Favour", cat: "boss", desc: "Preview the next Merchant's 5 items; barter at the stall." },
+    { name: "Champion's Gate", cat: "boss", desc: "No Monarch this run? A covered door may open after Floor 9." },
+    { name: "Battle Lore", cat: "xp", desc: "Monster kills pay +70% XP." },
+    { name: "Chronicler", cat: "xp", desc: "Banked runs pay +25% XP." },
+    { name: "Lure", cat: "rooms", desc: "More Monster rooms (40%); cleared rooms often hold a second vein." },
+    { name: "Repel", cat: "rooms", desc: "Fewer Monster rooms (10%); Corridors often hold a third vein." },
+    { name: "Light Feet", cat: "info", desc: "Trap exits are marked 🪤; Hammer disarms pay more." },
+    { name: "Safe Passage", cat: "info", desc: "Shows Danger Read (Safe, Risky, or Deadly) before each fight." },
+    { name: "Danger Sense", cat: "info", desc: "Below 50% HP, Monster exits are marked ⚔️ and Chest exits ✨." },
+    { name: "Keen Eye", cat: "info", desc: "On floors 2–7, one exit per floor reveals its room." },
+    { name: "Hindsight", cat: "info", desc: "Compares each fight with your best one; Reliquary exits marked." }
+  ],
+
+  tallyGifts: [
+    { name: "Monarch's Purse", desc: "+1 Gu on each of the first 2 Monarch kills of the day." },
+    { name: "Spare Stub", desc: "+1 Starter ticket on each of the first 3 banked runs of the day." },
+    { name: "Cinder Pouch", desc: "+3 Coal, +3 Blood Core per banked run (each if found in the run)." },
+    { name: "Forager's Bundle", desc: "+1 Lurker Teeth, +4 Aloe, +4 Dirt (each if found in the run)." },
+    { name: "Quartermaster's Crate", desc: "+5 Wood, Stone, Iron Scraps, Bones (each if found)." }
+  ],
+
+  townLevels: [
+    { town: "Town 1 (Lv 1)", unlocks: "Town Hall · Mastery & Lessons · Weapon Rack: carry 2 · Bulk Refining: 1/press" },
+    { town: "Town 2 (Lv 3)", unlocks: "War Table · Battle Plans: 1 · Notice Board · Bounties/day: 1" },
+    { town: "Town 3 (Lv 8)", unlocks: "Weapon Rack: carry 3 · Bulk Refining: 5/press" },
+    { town: "Town 4 (Lv 14)", unlocks: "Weapon Rack: carry 4 · Battle Plans: 2" },
+    { town: "Town 5 (Lv 20)", unlocks: "Bounties/day: 2 · Great Bounty · Town Orders/day: 1 · Bulk Refining: 10/press · 3 party slots" },
+    { town: "Town 6 (Lv 26)", unlocks: "Field Journal · Battle Plans: 3" },
+    { town: "Town 7 (Lv 33)", unlocks: "Weapon Rack: carry 5 · Relic Shelf · Refinery: 2 recipes/press · Town Orders/day: 2 · Mixed & Refined Orders" },
+    { town: "Town 8 (Lv 40)", unlocks: "<strong>S1:</strong> Bounties/day: 3<br><strong>S2:</strong> Battle Plans: 5, auto-apply<br><strong>S3:</strong> Free Bounty re-rolls/day: 1" },
+    { town: "Town 9 (Lv 48)", unlocks: "<strong>S1:</strong> Bulk Refining: 25/press, Refine all<br><strong>S2:</strong> Town Orders/day: 3<br><strong>S3:</strong> Weapon Rack: carry 6 · Hunt &amp; Rush Orders" },
+    { town: "Town 10 (Lv 54)", unlocks: "<strong>S1:</strong> Bounties/day: 4<br><strong>S2:</strong> Town Orders/day: 4, Refinery: 3 recipes/press<br><strong>S3:</strong> Free Bounty re-rolls/day: 2 · 5 party slots" }
+  ],
+
+  bounties: [
+    { name: "Cull", task: "Kill 3 of one named monster (2 before Town 8)." },
+    { name: "Weapon Trial", task: "Win 3 fights with one named weapon." },
+    { name: "Prospect", task: "Work 12 veins." },
+    { name: "Clean Hands", task: "Bank 2 runs without fleeing." },
+    { name: "Curious", task: "Win a fight with a weapon + stance pair unused on that monster since it last shifted." },
+    { name: "Trapper", task: "Disarm 2 traps with the Hammer." },
+    { name: "Crown Hunt", task: "Beat the Thistle Monarch (1 needed)." },
+    { name: "Full Rack", task: "Win fights with 4 different weapons." }
+  ],
+
+  lessons: [
+    { lv: "Lv 2", name: "Stand your ground" },
+    { lv: "Lv 3", name: "Press the attack" },
+    { lv: "Lv 4", name: "Better company" },
+    { lv: "Lv 5", name: "Know your tools" },
+    { lv: "Lv 6", name: "Read the rock" },
+    { lv: "Lv 8", name: "Count the prints" },
+    { lv: "Lv 8", name: "Arts and craft" },
+    { lv: "Lv 11", name: "A weapon for every beast" },
+    { lv: "Lv 12", name: "It struck true" },
+    { lv: "Lv 15", name: "Three moods of a Monarch" }
+  ],
+
+  mastery: [
+    { lv: "Lv 1", unlock: "Crafting Bench 1 buildable; Lockpicks recipe" },
+    { lv: "Lv 2", unlock: "Weapon & Tool Forge 1; Sword & Bow recipes; Tier 1 gear" },
+    { lv: "Lv 7", unlock: "Basic Amulets cost half the Blood Core" },
+    { lv: "Lv 8", unlock: "Smelting Refinery 1; Iron Ingot" },
+    { lv: "Lv 13", unlock: "Forgotten Altar Event ticket recipe" },
+    { lv: "Lv 14", unlock: "Basic Amulet bag retention rises to 50–85% (from 35–75%)" },
+    { lv: "Lv 16", unlock: "Weapon & Tool Forge 2" },
+    { lv: "Lv 17", unlock: "Weapon Tier 2 (Tempered)" },
+    { lv: "Lv 19", unlock: "Crafting Bench 2 (material-only Golden Amulet recipe)" },
+    { lv: "Lv 20", unlock: "Armor Tier 2 (Tempered)" },
+    { lv: "Lv 24", unlock: "Tool Tier 2 (2 uses/room; Pickaxe opens Crystal Seams)" },
+    { lv: "Lv 30", unlock: "Smelting Refinery 2" },
+    { lv: "Lv 33", unlock: "Forgotten Altar Shiny ticket recipe" },
+    { lv: "Lv 36", unlock: "Weapon & Tool Forge 3" },
+    { lv: "Lv 38", unlock: "Weapon Tier 3 (Obsidian)" },
+    { lv: "Lv 40", unlock: "Armor Tier 3 (Obsidian)" },
+    { lv: "Lv 42", unlock: "Forgotten Altar cap rises to 6 offerings/recipe per visit" },
+    { lv: "Lv 44", unlock: "Tool Tier 3 (3 uses/room)" },
+    { lv: "Lv 46", unlock: "Crafting Bench 3 (Essence cap 24)" },
+    { lv: "Lv 53", unlock: "Increased Monarch encounter rate" }
+  ],
+
+  milestonesBanked: [
+    { count: "1", reward: "Golden Amulet ×1" },
+    { count: "10", reward: "Golden Amulet ×1" },
+    { count: "25", reward: "Golden Amulet ×1" },
+    { count: "50", reward: "Golden Amulet ×1" },
+    { count: "300", reward: "Golden Amulet ×5" },
+    { count: "1,000", reward: "Golden Amulet ×10" },
+    { count: "2,500", reward: "Golden Amulet ×25" }
+  ],
+
+  milestonesMonarch: [
+    { count: "1", reward: "Golden Amulet ×1" },
+    { count: "25", reward: "Bloodstones ×5,000" },
+    { count: "150", reward: "Bloodstones ×50,000" },
+    { count: "600", reward: "Bloodstones ×250,000" }
+  ],
+
+  glossary: [
+    { term: "Battle Art", def: "Hidden power of one weapon in one stance (18 total across 6 weapons × 3 stances)." },
+    { term: "Field Notes / Journal", def: "Personal combat discovery log (start / Town 6; full private view on mazoku.cc Bestiary)." },
+    { term: "Monarch's Relics", def: "Five small permanent rewards for your first Monarch kill in each new level bracket." },
+    { term: "Parties", def: "Saved three-card party setups (1 slot at start, 3 at Town 5, 5 at Town 10)." },
+    { term: "Town Works", def: "Material deliveries paid at the Town Hall to raise Town (Town 1–10)." },
+    { term: "War Table / Battle Plan", def: "Saved weapon and stance presets per monster (Town 2; auto-applied at Town 8 S2)." },
+    { term: "Weapon Rack", def: "Maximum forged weapons carried into a run (grows from 2 to 6 via Town)." },
+    { term: "Workshop Bonus", def: "Extra payout added to every banked run, scaled by your gear and Forge stations." }
+  ]
+};
+
+// Volume I: The Novice's Primer
+// A plain-English, human-readable onboarding guide for brand-new players.
+// Keep pages airy so every spread fits cleanly inside the fixed book frame with zero scrolling.
+
+window.BOOK_PRIMER = {
+  id: "primer",
+  volume: "Vol. I",
+  title: "Novice's Primer",
+  subtitle: "A Day-One Guide to Nightingale Dungeon",
+  themeClass: "binding-primer",
+  spreads: [
+    {
+      id: "p-welcome",
+      tabLabel: "I. Welcome",
+      title: "Welcome & Core Terms",
+      folioLeft: "i",
+      folioRight: "ii",
+      keywords: "tutorial starter kit discord currencies essence bloodstones moonstones blood core gu tickets",
+      leftHtml: `
+        <div class="kicker">Volume I · Getting Started</div>
+        <h2 class="chapter-title">Welcome to Nightingale</h2>
+        <div class="taper-rule"></div>
+
+        <p class="lead-para">
+          Nightingale Dungeon is played entirely inside Discord using <span class="cmd">/dungeon</span>. Typing that command opens your Town—or drops you back into an active run if you already started one.
+        </p>
+
+        <p>
+          If this is your very first day, press <span class="cmd">📘 Tutorial</span> inside Town. It walks you through a five-minute practice run and hands you a <strong>Golden Amulet</strong> at the end.
+        </p>
+
+        <div class="codex-box">
+          <div class="codex-box-title">Your Starter Kit</div>
+          <p style="margin-bottom:4px;">• <strong>12 Essence</strong> (enough for your first 12 runs)</p>
+          <p style="margin-bottom:4px;">• <strong>5 Basic Amulets</strong> (safety nets if you fall)</p>
+          <p style="margin-bottom:4px;">• <strong>1 Pickaxe</strong> and your choice of a <strong>Tier 1 Sword or Bow</strong></p>
+          <p style="margin-bottom:0;">• <strong>30 Wood</strong> and <strong>10 Stone</strong> for early crafting</p>
+        </div>
+
+        <p style="font-size:12.5px; color:var(--ink-soft);">
+          <em>Read this volume first to learn the rhythm of the game. Once you're comfortable, flip to Vol. II (Codex) for exact tables and Vol. III (Bestiary) for combat.</em>
+        </p>
+      `,
+      rightHtml: `
+        <div class="kicker">Volume I · Before You Descend</div>
+        <h2 class="chapter-title">Currencies &amp; Terms</h2>
+        <div class="taper-rule"></div>
+
+        <p>A handful of names show up right away. Here is what they mean in plain English:</p>
+
+        <table class="codex-table">
+          <tbody>
+            <tr><td style="width:32%;"><strong>Essence</strong></td><td>Stamina for entering runs (1 per run). Refills 1 every hour.</td></tr>
+            <tr><td><strong>Bloodstones</strong></td><td>Main dungeon currency earned from rooms, banking, and selling spares.</td></tr>
+            <tr><td><strong>Moonstones</strong></td><td>Premium currency used for optional Essence buys and early Golden Amulets.</td></tr>
+            <tr><td><strong>Blood Core</strong></td><td>A dungeon material used in crafting (including Basic Amulets).</td></tr>
+            <tr><td><strong>Tickets &amp; Gu</strong></td><td>Special drops that transfer to your main Mazoku account when banked (<span class="cmd">/gacha</span>).</td></tr>
+            <tr><td><strong>Pact &amp; Tally</strong></td><td>Passive run bonuses from your 3-card party. Cards never add combat stats.</td></tr>
+            <tr><td><strong>Mastery</strong></td><td>Automatic unlocks as you level up—no skill points to spend.</td></tr>
+          </tbody>
+        </table>
+      `
+    },
+    {
+      id: "p-first-run",
+      tabLabel: "II. First Run",
+      title: "Your First Descent",
+      folioLeft: "iii",
+      folioRight: "iv",
+      keywords: "five steps bank the run hp healing town sealed button colours forfeit active party",
+      leftHtml: `
+        <div class="kicker">Volume I · Step by Step</div>
+        <h2 class="chapter-title">Your First Descent</h2>
+        <div class="taper-rule"></div>
+
+        <p class="lead-para">
+          A run is a ten-floor trip into the dark. Everything you find waits inside your temporary <strong>Run Bag</strong> (<span class="cmd">🎒 Bag</span>) and only becomes permanently yours when you bank the run on Floor 10.
+        </p>
+
+        <div class="codex-box">
+          <div class="codex-box-title">Five Steps to Bank a Run</div>
+          <ol class="codex-list">
+            <li>Type <span class="cmd">/dungeon</span> in Discord to open Town.</li>
+            <li>Press <span class="cmd">➕ Create a party</span> and pick three cards you own.</li>
+            <li>Press <span class="cmd">▶️ Start run</span> (1 Essence) and choose Sword or Bow.</li>
+            <li>Pick a door on each floor and settle the room behind it.</li>
+            <li>On Floor 10, press <span class="cmd">🏁 Bank the run</span> to bring your bag home.</li>
+          </ol>
+        </div>
+
+        <div class="marginalia">
+          <strong>Important Warning:</strong> Never trade, list, sell, or burn a card in your active party mid-run. Doing so immediately forfeits the entire run with zero loot kept.
+        </div>
+      `,
+      rightHtml: `
+        <div class="kicker">Volume I · Survival Basics</div>
+        <h2 class="chapter-title">Three Rules to Remember</h2>
+        <div class="taper-rule"></div>
+
+        <p><strong>1. Nothing heals you inside.</strong> Fights, traps, risky mining, and fleeing all chip away at your HP. Always glance at your health bar before stepping into a monster room.</p>
+
+        <p><strong>2. Town is sealed mid-run.</strong> You cannot forge gear, refine materials, or swap party cards until the run ends.</p>
+
+        <p><strong>3. There is no Give Up button.</strong> You either reach Floor 10 and bank, escape early with a Golden Amulet outside a fight, or rely on a Basic Amulet if you fall.</p>
+
+        <h3 class="section-head">Reading Discord's Button Colours</h3>
+        <table class="codex-table">
+          <tbody>
+            <tr><td style="width:24%;"><strong>Green</strong></td><td>Moves the run forward (doors, <span class="cmd">👣 Move on</span>, <span class="cmd">▶️ Start run</span>).</td></tr>
+            <tr><td><strong>Blue</strong></td><td>Choices inside a room (<span class="cmd">⚔️ Fight</span>, <span class="cmd">🏃 Flee</span>, <span class="cmd">🧺 Harvest</span>, traps).</td></tr>
+            <tr><td><strong>Grey</strong></td><td>Menus and tabs (<span class="cmd">🎒 Bag</span>, <span class="cmd">🏠 Town</span>, <span class="cmd">Back</span>).</td></tr>
+            <tr><td><strong>Red</strong></td><td>Risky or irreversible actions (<span class="cmd">💀 Accept the death</span>).</td></tr>
+          </tbody>
+        </table>
+      `
+    },
+    {
+      id: "p-rooms",
+      tabLabel: "III. Rooms",
+      title: "Rooms, Traps & Veins",
+      folioLeft: "v",
+      folioRight: "vi",
+      keywords: "floors doors quiet corridor monster trap chest reliquary altar merchant veins pickaxe axe hammer harvest gamble reckless",
+      leftHtml: `
+        <div class="kicker">Volume I · Exploring Floors 1–10</div>
+        <h2 class="chapter-title">Behind the Doors</h2>
+        <div class="taper-rule"></div>
+
+        <p class="lead-para">
+          Floor 1 is always a safe Quiet Corridor. On Floors 2 through 9 you pick between up to three doors (<span class="cmd">⬅️ Left</span>, <span class="cmd">⬆️ Middle</span>, <span class="cmd">➡️ Right</span>), settle whatever waits inside, and move on. Floor 10 is either the exit or the boss's court.
+        </p>
+
+        <table class="codex-table">
+          <tbody>
+            <tr><td style="width:36%;"><strong>Quiet Corridor</strong></td><td>No danger; usually holds one or two material veins.</td></tr>
+            <tr><td><strong>Something Waits</strong></td><td>A monster. Fight it or flee; veins here unlock after a kill.</td></tr>
+            <tr><td><strong>A Trap</strong></td><td>Shows its exact HP damage upfront before you choose.</td></tr>
+            <tr><td><strong>Abandoned Chest</strong></td><td>Free loot—just press <span class="cmd">Open it</span>.</td></tr>
+            <tr><td><strong>Sealed Reliquary</strong></td><td>Rare loot, but requires a Lockpick to open.</td></tr>
+            <tr><td><strong>Altar / Merchant</strong></td><td>Occasional special stops for crafting tickets or selling spares.</td></tr>
+          </tbody>
+        </table>
+      `,
+      rightHtml: `
+        <div class="kicker">Volume I · Gathering &amp; Hazards</div>
+        <h2 class="chapter-title">Working Veins &amp; Traps</h2>
+        <div class="taper-rule"></div>
+
+        <p><strong>Veins</strong> are where most crafting materials come from. Every vein tells you which tool it needs (Pickaxe, Axe, or Hammer) and what tier. Selecting a vein automatically equips the matching tool.</p>
+
+        <div class="codex-box">
+          <div class="codex-box-title">The Three Vein Actions</div>
+          <p style="margin-bottom:4px;"><span class="cmd">🧺 Harvest</span> — Completely safe, small payout.</p>
+          <p style="margin-bottom:4px;"><span class="cmd">🎲 Gamble</span> — Better payout, but can hurt you.</p>
+          <p style="margin-bottom:0;"><span class="cmd">💥 Reckless</span> — Big payout, or it gives way.</p>
+        </div>
+
+        <h3 class="section-head">Handling Traps</h3>
+        <p>Every trap reveals its exact HP damage before you choose whether to step around, force through, or disarm it with a Hammer. See <strong>Vol. II · Spread II</strong> for exact odds and payouts.</p>
+      `
+    },
+    {
+      id: "p-combat-town",
+      tabLabel: "IV. Next Steps",
+      title: "Combat & Town Basics",
+      folioLeft: "vii",
+      folioRight: "viii",
+      keywords: "combat deterministic stances weak weapons town forge refinery crafting bench upgrade",
+      leftHtml: `
+        <div class="kicker">Volume I · Fighting &amp; Growing</div>
+        <h2 class="chapter-title">How Combat Works</h2>
+        <div class="taper-rule"></div>
+
+        <p class="lead-para">
+          Fights in Nightingale have <strong>no luck or dice</strong>. Before each fight you pick a weapon and a stance, and the outcome plays out deterministically—strength comes strictly from upgrading gear and reading the foe.
+        </p>
+
+        <p>As you level up, monsters develop <strong>weak weapons</strong> that deal bonus damage. Testing weapons carries no penalty for guessing wrong, and your <strong>Field Notes</strong> remember what worked.</p>
+
+        <p style="font-size:12.5px; color:var(--ink-soft);">
+          <em>See <strong>Vol. III · Field Bestiary</strong> for the three stances, Battle Arts, monster tricks, and the Floor 10 Monarch.</em>
+        </p>
+      `,
+      rightHtml: `
+        <div class="kicker">Volume I · Back in Town</div>
+        <h2 class="chapter-title">Spending Your Loot</h2>
+        <div class="taper-rule"></div>
+
+        <p>Once you bank a run, <span class="cmd">🏠 Town</span> is where you turn raw loot into permanent progress:</p>
+
+        <div class="codex-box">
+          <div class="codex-box-title">Your Core Town Stations</div>
+          <p style="margin-bottom:5px;"><strong>Forge:</strong> Level up weapons, armor, and tools. Better gear raises your <em>Workshop Bonus</em> on every banked run.</p>
+          <p style="margin-bottom:5px;"><strong>Refinery:</strong> Turns raw vein loot into refined ingots and goods.</p>
+          <p style="margin-bottom:5px;"><strong>Crafting Bench:</strong> Makes Lockpicks, Basic/Golden Amulets, and optional Essence.</p>
+          <p style="margin-bottom:0;"><strong>Town Hall:</strong> Deliver materials to raise your Town level, unlocking more Weapon Rack slots, Bounties, and party slots.</p>
+        </div>
+
+        <div class="marginalia">
+          <strong>Where to Go Next:</strong> Switch to <strong>Vol. II · Adventurer's Codex</strong> for exact tables and Pacts, or <strong>Vol. III · Field Bestiary</strong> for monster tricks and the Thistle Monarch.
+        </div>
+      `
+    }
+  ]
+};
+
+// Volume II: The Adventurer's Codex
+// 10 evenly balanced, airy spreads covering every mechanic with zero vertical overflow.
+
+window.BOOK_CODEX = {
+  id: "codex",
+  volume: "Vol. II",
+  title: "Adventurer's Codex",
+  subtitle: "Complete Mechanics, Pacts, Town & Economy",
+  themeClass: "binding-codex",
+  spreads: [
+    {
+      id: "c-endings",
+      tabLabel: "I. Endings",
+      title: "Run Endings & Amulets",
+      folioLeft: "i",
+      folioRight: "ii",
+      keywords: "bank golden amulet basic amulet monarch flee forfeit path pay 67 250 bag skills button safety",
+      leftHtml: `
+        <div class="kicker">Volume II · Expedition Rules</div>
+        <h2 class="chapter-title">Run Pay, Bag &amp; Safety</h2>
+        <div class="taper-rule"></div>
+
+        <p><strong>Bloodstones per path:</strong> Every 10-floor path holds <strong>67 to 250 Bloodstones</strong> spread across its rooms. Banking adds <strong>67 Bloodstones</strong> of path pay. Merchant sales come on top of the path.</p>
+
+        <p><strong>Run Bag Tabs (<span class="cmd">🎒 Bag</span>):</strong> <span class="cmd">💼 Loot</span>, <span class="cmd">🧳 Gear</span>, and <span class="cmd">📜 Skills</span>—which lists active modifiers in order: <em>Relics → Workshop &amp; Altar → Party → Pact &amp; Tally Gift</em>.</p>
+
+        <div class="codex-box">
+          <div class="codex-box-title">Amulet Sources</div>
+          <p style="margin-bottom:5px;"><strong>Basic Amulet (<span class="cmd">🧿</span>):</strong> Start with 5; craft more at the Crafting Bench from the start (upgrades at Lv 7 &amp; Lv 14—see Mastery).</p>
+          <p style="margin-bottom:0;"><strong>Golden Amulet (<span class="cmd">🪬</span>):</strong> 1 from Tutorial, 45 total from Milestones; Moonstone recipe open from start (material recipe at Lv 19).</p>
+        </div>
+
+        <p style="font-size:12px; color:var(--ink-soft);"><strong>UI Safety:</strong> Every button acts once (double-taps never double-charge). Big spends, Moonstone spends, and destructive free actions always ask first.</p>
+      `,
+      rightHtml: `
+        <div class="kicker">Interactive Ledger</div>
+        <h2 class="chapter-title">Outcome &amp; Retention Lookup</h2>
+        <div class="taper-rule"></div>
+
+        <p style="font-size:12.5px;">Select any run ending to inspect exact bag, path pay, ticket, and milestone rules:</p>
+        <div id="outcome-tabs" class="ledger-tabs"></div>
+        <div id="outcome-box" class="codex-box"></div>
+      `
+    },
+    {
+      id: "c-hazards",
+      tabLabel: "II. Traps",
+      title: "Traps, Veins & Tools",
+      folioLeft: "iii",
+      folioRight: "iv",
+      keywords: "traps step around force through hammer disarm 75 85 95 veins pickaxe axe cracked wall crystal seam uses tier",
+      leftHtml: `
+        <div class="kicker">Volume II · Hazards</div>
+        <h2 class="chapter-title">Traps &amp; Disarm Odds</h2>
+        <div class="taper-rule"></div>
+
+        <p>Traps deal <strong>8% to 20% of max HP</strong>; the trap screen always displays the exact damage before you decide.</p>
+
+        <table class="codex-table">
+          <thead><tr><th>Choice</th><th>Damage Risk</th><th>Payout</th></tr></thead>
+          <tbody id="traps-tbody"></tbody>
+        </table>
+
+        <div class="marginalia">
+          <strong>Hammer Note:</strong> Even when a Hammer disarm fails, you still receive the trap's full loot payout—you only absorb the trap's HP damage.
+        </div>
+      `,
+      rightHtml: `
+        <div class="kicker">Volume II · Resource Extraction</div>
+        <h2 class="chapter-title">Veins &amp; Tool Tiers</h2>
+        <div class="taper-rule"></div>
+
+        <p>In monster rooms, veins can only be worked <strong>after killing the monster</strong>. Unworkable veins explicitly state whether you lack the tool/tier or are out of uses in that room.</p>
+
+        <table class="codex-table">
+          <thead><tr><th style="width:32%;">Tool / Vein</th><th>Requirement &amp; Rule</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Pickaxe</strong></td><td>Starter tool. Required for Ore Veins and Crystal Seams.</td></tr>
+            <tr><td><strong>Axe &amp; Hammer</strong></td><td>Recipes unlock via Mastery as you level.</td></tr>
+            <tr><td><strong>Cracked Wall</strong></td><td>Accepts either a <strong>Hammer</strong> or a <strong>Pickaxe</strong>.</td></tr>
+            <tr><td><strong>Crystal Seam</strong></td><td>Requires a <strong>Tempered (Tier 2) Pickaxe</strong>.</td></tr>
+          </tbody>
+        </table>
+
+        <div class="codex-box">
+          <div class="codex-box-title">Tool Room Uses by Tier</div>
+          <p style="margin:0;"><strong>Tier 1 (Iron):</strong> 1 use/room · <strong>Tier 2 (Lv 24):</strong> 2 uses/room · <strong>Tier 3 (Lv 44):</strong> 3 uses/room. Higher tiers also yield more materials per vein.</p>
+        </div>
+      `
+    },
+    {
+      id: "c-pacts",
+      tabLabel: "III. Pacts",
+      title: "The 19 Pacts (Balanced Spread)",
+      folioLeft: "v",
+      folioRight: "vi",
+      keywords: "19 pacts rich veins prospector woodcutter trophy hunter reliquary key ticket scent altar call trader trail merchant favour champion gate battle lore chronicler lure repel light feet safe passage danger sense keen eye hindsight",
+      leftHtml: `
+        <div class="kicker">Volume II · Party Covenants (1–8)</div>
+        <h2 class="chapter-title">The Nineteen Pacts</h2>
+        <div class="taper-rule"></div>
+
+        <div id="pact-filter-tabs" class="ledger-tabs">
+          <button class="ledger-btn active" onclick="App.filterPacts('all', this)">All (19)</button>
+          <button class="ledger-btn" onclick="App.filterPacts('veins', this)">Veins/Loot</button>
+          <button class="ledger-btn" onclick="App.filterPacts('tickets', this)">Tickets</button>
+          <button class="ledger-btn" onclick="App.filterPacts('xp', this)">XP</button>
+          <button class="ledger-btn" onclick="App.filterPacts('rooms', this)">Rooms</button>
+          <button class="ledger-btn" onclick="App.filterPacts('boss', this)">Boss/Shop</button>
+          <button class="ledger-btn" onclick="App.filterPacts('info', this)">Info</button>
+        </div>
+
+        <table class="codex-table">
+          <thead><tr><th style="width:36%;">Pact</th><th>Effect</th></tr></thead>
+          <tbody id="pacts-left-tbody"></tbody>
+        </table>
+      `,
+      rightHtml: `
+        <div class="kicker">Volume II · Party Covenants (9–19)</div>
+        <h2 class="chapter-title">Pacts (Continued)</h2>
+        <div class="taper-rule"></div>
+
+        <table class="codex-table">
+          <thead><tr><th style="width:36%;">Pact</th><th>Effect</th></tr></thead>
+          <tbody id="pacts-right-tbody"></tbody>
+        </table>
+
+        <p style="font-size:12px; color:var(--ink-soft); margin-top:6px;">
+          Pacts are awakened by the <strong>rarity mix</strong> of your 3 party cards, modifying rooms, veins, drops, XP, or door info.
+        </p>
+      `
+    },
+    {
+      id: "c-gifts",
+      tabLabel: "IV. Gifts",
+      title: "Tally Gifts & Party Rules",
+      folioLeft: "vii",
+      folioRight: "viii",
+      keywords: "tally gifts monarch purse spare stub cinder pouch forager bundle quartermaster crate settling 1 hour golden vial hunter mark weapon rack",
+      leftHtml: `
+        <div class="kicker">Volume II · Print Number Sum</div>
+        <h2 class="chapter-title">The Five Tally Gifts</h2>
+        <div class="taper-rule"></div>
+
+        <p>Your <strong>Tally</strong> is the sum of your three cards' print numbers. Its gift is added as a bonus bundle when the run banks:</p>
+
+        <table class="codex-table">
+          <thead><tr><th style="width:38%;">Tally Gift</th><th>Bonus on Bank</th></tr></thead>
+          <tbody id="gifts-tbody"></tbody>
+        </table>
+      `,
+      rightHtml: `
+        <div class="kicker">Volume II · Party Mechanics</div>
+        <h2 class="chapter-title">Settling &amp; Run Toggles</h2>
+        <div class="taper-rule"></div>
+
+        <div class="codex-box">
+          <div class="codex-box-title">Party Rules</div>
+          <p style="margin-bottom:6px;"><strong>Party Slots:</strong> 1 at start → <strong>3 at Town 5</strong> → <strong>5 at Town 10</strong>.</p>
+          <p style="margin-bottom:6px;"><strong>1-Hour Settling:</strong> A card counts toward your Pact and Tally only after <strong>1 hour</strong> with you. The timer restarts on pull, trade, market buy, or admin move.</p>
+          <p style="margin-bottom:0;"><strong>Daily/Weekly Caps:</strong> When a Pact or Gift is exhausted, its line reads <em>"Nothing more to find today"</em>—swap parties until reset.</p>
+        </div>
+
+        <h3 class="section-head">Start-of-Run Toggles</h3>
+        <p><strong>Golden Vial</strong> and <strong>Hunter's Mark</strong> (max 1/run; doubles drops from your first monster kill) are switched on the <span class="cmd">▶️ Start run</span> screen.</p>
+        <p><strong>Weapon Rack:</strong> Automatically brings all forged weapons up to capacity; pick loadouts on <span class="cmd">▶️ Start run</span> or save defaults at the War Table (<span class="cmd">🗡️ Weapon Rack</span>).</p>
+      `
+    },
+    {
+      id: "c-forge",
+      tabLabel: "V. Forge",
+      title: "Gear, Forge & Town 1–5",
+      folioLeft: "ix",
+      folioRight: "x",
+      keywords: "forge iron tempered obsidian tier up workshop bonus catch-up discount refinery crafting bench town 1 2 3 4 5",
+      leftHtml: `
+        <div class="kicker">Volume II · Smithing &amp; Upgrades</div>
+        <h2 class="chapter-title">Gear &amp; The Forge</h2>
+        <div class="taper-rule"></div>
+
+        <p>Every weapon, armor set, and tool climbs <strong>3 Tiers × 10 Levels</strong>: Tier 1 <strong>Iron</strong>, Tier 2 <strong>Tempered</strong>, Tier 3 <strong>Obsidian</strong>. Level up (<span class="cmd">🆙 Level up</span>) through gems 1–10, then <span class="cmd">⭐ Tier up</span>.</p>
+
+        <div class="codex-box">
+          <div class="codex-box-title">Why Upgrading Pays</div>
+          <p style="margin-bottom:5px;">• Tiering up <strong>never lowers a stat</strong> and wakes the next Battle Art on weapons.</p>
+          <p style="margin-bottom:5px;">• Better gear and stations increase your <strong>Workshop Bonus</strong> (added to every banked run) and Monarch payouts.</p>
+          <p style="margin-bottom:0;">• Gear far behind your player level automatically gets a <strong>catch-up discount</strong>.</p>
+        </div>
+
+        <p style="font-size:12.5px;"><strong>Stations:</strong> The <em>Refinery</em> converts raw materials into refined goods; the <em>Crafting Bench</em> makes Lockpicks, Amulets, and Essence.</p>
+      `,
+      rightHtml: `
+        <div class="kicker">Volume II · Settlement (Early)</div>
+        <h2 class="chapter-title">Town Levels 1 to 5</h2>
+        <div class="taper-rule"></div>
+
+        <p style="font-size:12.5px;">Deliver Town Works at <span class="cmd">🏛️ Town Hall</span> to upgrade Town:</p>
+        <table class="codex-table">
+          <thead><tr><th style="width:28%;">Town</th><th>Unlocks</th></tr></thead>
+          <tbody id="town-early-tbody"></tbody>
+        </table>
+      `
+    },
+    {
+      id: "c-town-late",
+      tabLabel: "VI. Town",
+      title: "Town 6–10 & Notice Board",
+      folioLeft: "xi",
+      folioRight: "xii",
+      keywords: "town 6 7 8 9 10 stages notice board bounties cull weapon trial prospect clean hands curious trapper crown hunt full rack town orders great bounty",
+      leftHtml: `
+        <div class="kicker">Volume II · Settlement (Late)</div>
+        <h2 class="chapter-title">Town Levels 6 to 10</h2>
+        <div class="taper-rule"></div>
+
+        <p style="font-size:12.5px;">From <strong>Town 8</strong>, each Town level is built in <strong>3 stages (S1–S3)</strong>:</p>
+        <table class="codex-table">
+          <thead><tr><th style="width:28%;">Town</th><th>Unlocks</th></tr></thead>
+          <tbody id="town-late-tbody"></tbody>
+        </table>
+      `,
+      rightHtml: `
+        <div class="kicker">Volume II · Notice Board</div>
+        <h2 class="chapter-title">Bounties &amp; Town Orders</h2>
+        <div class="taper-rule"></div>
+
+        <p style="font-size:12.5px;"><strong>Only banked runs count</strong> for Notice Board Bounties (free re-rolls from Town 8) and the weekly Great Bounty (Town 5):</p>
+        <table class="codex-table">
+          <tbody id="bounties-tbody"></tbody>
+        </table>
+
+        <div class="codex-box">
+          <div class="codex-box-title">Town Orders (Town 5+)</div>
+          <p style="margin:0;">Deliver materials for chosen materials or Starter tickets (<strong>never Bloodstones</strong>). Expands to Mixed/Refined Orders at Town 7, and Hunt/Rush Orders at Town 9 (Rush pays Refinery goods).</p>
+        </div>
+      `
+    },
+    {
+      id: "c-mastery",
+      tabLabel: "VII. Mastery",
+      title: "Mastery Breakpoints (Lv 1–58)",
+      folioLeft: "xiii",
+      folioRight: "xiv",
+      keywords: "mastery 42 unlocks lv 1 lv 58 bench forge refinery altar tier 2 tier 3 monarch",
+      leftHtml: `
+        <div class="kicker">Volume II · Early Mastery (Lv 1–20)</div>
+        <h2 class="chapter-title">Mastery (Part I)</h2>
+        <div class="taper-rule"></div>
+
+        <p style="font-size:12.5px;"><strong>42 automatic unlocks</strong> from Lv 1–58 (no points spent, no raw fight stats; stations still require <span class="cmd">🏗️ Build</span> in Town):</p>
+        <table class="codex-table">
+          <thead><tr><th style="width:18%;">Level</th><th>Key Unlock</th></tr></thead>
+          <tbody id="mastery-early-tbody"></tbody>
+        </table>
+      `,
+      rightHtml: `
+        <div class="kicker">Volume II · Late Mastery (Lv 24–58)</div>
+        <h2 class="chapter-title">Mastery (Part II)</h2>
+        <div class="taper-rule"></div>
+
+        <p style="font-size:12.5px;">Distribution across all 42 unlocks: Lv 1–10 (10) · Lv 11–20 (10) · Lv 21–30 (8) · Lv 31–40 (6) · Lv 41–50 (5) · Lv 51–60 (3).</p>
+        <table class="codex-table">
+          <thead><tr><th style="width:18%;">Level</th><th>Key Unlock</th></tr></thead>
+          <tbody id="mastery-late-tbody"></tbody>
+        </table>
+      `
+    },
+    {
+      id: "c-honors",
+      tabLabel: "VIII. Honors",
+      title: "10 Lessons & Lifetime Milestones",
+      folioLeft: "xv",
+      folioRight: "xvi",
+      keywords: "lessons 10 stand your ground press the attack milestones banked runs monarch kills golden amulet bloodstones",
+      leftHtml: `
+        <div class="kicker">Volume II · Guided Study</div>
+        <h2 class="chapter-title">The Ten Lessons</h2>
+        <div class="taper-rule"></div>
+
+        <p style="font-size:12.5px;">Opened by player level under Mastery. Each pays <strong>1,000 / 1,500 / 2,500 Bloodstones</strong> + <strong>300 XP</strong> and records a core rule. Survived runs only (amulet revives &amp; Monarch flees count; deaths do not).</p>
+
+        <table class="codex-table">
+          <thead><tr><th style="width:20%;">Level</th><th>Lesson</th></tr></thead>
+          <tbody id="lessons-tbody"></tbody>
+        </table>
+      `,
+      rightHtml: `
+        <div class="kicker">Volume II · Lifetime Counts</div>
+        <h2 class="chapter-title">Milestones</h2>
+        <div class="taper-rule"></div>
+
+        <p style="font-size:12.5px;">One-time automatic rewards. <strong>Milestone Bloodstones go straight to your main balance</strong>, not the run bag.</p>
+
+        <h3 class="section-head">Banked Runs (45 Amulets Total)</h3>
+        <table class="codex-table">
+          <tbody id="ms-banked-tbody"></tbody>
+        </table>
+
+        <h3 class="section-head">Monarch Kills (305,000 Bloodstones + 1)</h3>
+        <table class="codex-table">
+          <tbody id="ms-monarch-tbody"></tbody>
+        </table>
+      `
+    },
+    {
+      id: "c-trade",
+      tabLabel: "IX. Trade",
+      title: "Essence, Merchant, Tickets & Altar",
+      folioLeft: "xvii",
+      folioRight: "xviii",
+      keywords: "essence regen cap 12 18 24 moonstones bloodstones merchant cart tickets starter regular event shiny forgotten altar gacha",
+      leftHtml: `
+        <div class="kicker">Volume II · Stamina &amp; Commerce</div>
+        <h2 class="chapter-title">Essence &amp; The Merchant</h2>
+        <div class="taper-rule"></div>
+
+        <h3 class="section-head" style="margin-top:4px;">Essence Economy</h3>
+        <p>Each run costs <strong>1 Essence</strong>, regenerating <strong>1/hour</strong> up to your cap (<strong>12 → 18 → 24</strong> as Crafting Bench grows). Buy <span class="cmd">×1</span>, <span class="cmd">×5</span>, or <span class="cmd">×10</span> at the Bench: max <strong>12/day with Moonstones</strong> and <strong>4/day with Bloodstones</strong> (prices escalate per buy). Every banked run pays <strong>full XP with no daily limit</strong>.</p>
+
+        <div class="marginalia">
+          <strong>Expiration:</strong> Unused bought Essence vanishes at the 08:00 daily reset. Runs on bought Essence pay full normal rewards.
+        </div>
+
+        <h3 class="section-head">The Merchant</h3>
+        <p>Appears at the start of a room <strong>at most once per run</strong>, buying up to 5 listed materials (1 trade/visit via <span class="cmd">Confirm Trade</span>). Sale Bloodstones go into your <strong>run bag</strong> (lost on fall). Selling alone falls behind upgrading—sell only spares.</p>
+      `,
+      rightHtml: `
+        <div class="kicker">Volume II · Gacha &amp; Offerings</div>
+        <h2 class="chapter-title">Tickets &amp; The Altar</h2>
+        <div class="taper-rule"></div>
+
+        <p>Banked tickets convert directly into gacha tickets in your main Mazoku inventory (<span class="cmd">/gacha</span>). Unreleased pack tickets are owed and delivered once set.</p>
+
+        <div class="codex-box">
+          <div class="codex-box-title">Ticket Sources &amp; Per-Run Caps</div>
+          <p style="margin-bottom:5px;"><strong>Starter (cap 4/run):</strong> Veins, chests, corridors.</p>
+          <p style="margin-bottom:5px;"><strong>Regular (cap 2/run):</strong> Monarch kills, Sealed Reliquary, Elites, Hunter's Mark prey, Champion's Gate wins, Great Bounty.</p>
+          <p style="margin-bottom:0;"><strong>Event &amp; Shiny:</strong> Event tickets rarely appear in Sealed Reliquaries; both are crafted at the Forgotten Altar (Lv 13 &amp; Lv 33).</p>
+        </div>
+
+        <h3 class="section-head">The Forgotten Altar (~40% of Runs)</h3>
+        <p>Craft up to <strong>5 offerings per recipe</strong> each visit (<strong>6 from Lv 42</strong>) via <span class="cmd">🙏 Offer</span>. Bank or escape to keep them. Story lines like <em>"the scent has gone cold"</em> mean a daily/weekly cap is reached.</p>
+      `
+    },
+    {
+      id: "c-resets",
+      tabLabel: "X. Resets",
+      title: "Resets & Dungeon Glossary",
+      folioLeft: "xix",
+      folioRight: "xx",
+      keywords: "daily reset 08:00 weekly reset monday glossary battle art field notes relics parties town works war table weapon rack workshop bonus",
+      leftHtml: `
+        <div class="kicker">Volume II · Clocks &amp; Cycles</div>
+        <h2 class="chapter-title">Daily &amp; Weekly Resets</h2>
+        <div class="taper-rule"></div>
+
+        <p>Town always displays live countdowns until each reset. <strong>A run crossing a reset counts on the day it started.</strong></p>
+
+        <div class="codex-box">
+          <div class="codex-box-title">Daily Reset — Every Day at 08:00</div>
+          <p style="margin-bottom:4px;">• Essence purchase prices reset to base.</p>
+          <p style="margin-bottom:4px;">• Unused bought Essence expires.</p>
+          <p style="margin-bottom:4px;">• Exhausted Pacts &amp; Tally Gifts wake again.</p>
+          <p style="margin-bottom:0;">• Unfinished Town Orders leave; daily reward caps refresh; new Bounties &amp; Orders arrive.</p>
+        </div>
+
+        <div class="codex-box">
+          <div class="codex-box-title">Weekly Reset — Mondays at 08:00</div>
+          <p style="margin-bottom:4px;">• A new weekly Great Bounty begins.</p>
+          <p style="margin-bottom:0;">• Weekly reward caps refresh.</p>
+        </div>
+
+        <p style="font-size:12px; color:var(--ink-soft); font-style:italic; margin-top:10px;">
+          Note: Rules can change with events. The Discord bot always displays the current live numbers.
+        </p>
+      `,
+      rightHtml: `
+        <div class="kicker">Volume II · Lexicon</div>
+        <h2 class="chapter-title">Words of the Dungeon</h2>
+        <div class="taper-rule"></div>
+
+        <table class="codex-table">
+          <tbody id="glossary-tbody"></tbody>
+        </table>
+      `
+    }
+  ]
+};
+
+// Volume III: The Field Bestiary
+// Dedicated combat & monster reference volume — cleanly separated so you can add
+// discovered weak weapons, 4-move patterns, and Battle Art counters as you play!
+
+window.BOOK_BESTIARY = {
+  id: "bestiary",
+  volume: "Vol. III",
+  title: "Field Bestiary",
+  subtitle: "Monsters, Weak Weapons, Battle Arts & The Monarch",
+  themeClass: "binding-bestiary",
+  spreads: [
+    {
+      id: "b-combat",
+      tabLabel: "I. Combat",
+      title: "Combat, Stances & Battle Arts",
+      folioLeft: "i",
+      folioRight: "ii",
+      keywords: "deterministic 4-move round 20 flee weak weapons field notes shifting stances aggressive balanced guarded 18 battle arts sword bow staff dagger mace spear",
+      leftHtml: `
+        <div class="kicker">Volume III · Martial Principles</div>
+        <h2 class="chapter-title">Rules of Engagement</h2>
+        <div class="taper-rule"></div>
+
+        <p class="lead-para">
+          Every battle in Nightingale is <strong>strictly deterministic</strong>. Identical weapon and stance choices against the same foe always produce the same result; only the monster's starting step in its repeating <strong>4-move loop</strong> is hidden.
+        </p>
+
+        <div class="codex-box">
+          <div class="codex-box-title">Combat Constants</div>
+          <p style="margin-bottom:5px;">• <strong>You always hit first.</strong> Party cards never change combat math.</p>
+          <p style="margin-bottom:5px;">• <strong>Round 20 Cap:</strong> Forces a break-away—you take one more hit, get no drops, and continue the run (not a death).</p>
+          <p style="margin-bottom:0;">• <strong>Fleeing (<span class="cmd">🏃 Flee</span>):</strong> Costs one monster hit; 0 drops, 0 XP, 0 room pay.</p>
+        </div>
+
+        <h3 class="section-head">Weak Weapons &amp; Field Notes</h3>
+        <p style="font-size:12.5px;">
+          Weak weapons deal bonus damage and are <strong>identical for all players</strong>. Field Notes mark <strong>✅</strong> (struck true) and <strong>❌</strong> (no opening). Weak weapons shift periodically as you level, turning old marks into <strong>❔</strong> to re-test.
+        </p>
+      `,
+      rightHtml: `
+        <div class="kicker">Volume III · Arsenal</div>
+        <h2 class="chapter-title">Stances &amp; 18 Battle Arts</h2>
+        <div class="taper-rule"></div>
+
+        <p>Each of the <strong>6 weapons</strong> (<em>Sword, Bow, Staff, Dagger, Mace, Spear</em>) holds <strong>3 hidden Battle Arts</strong>—one per stance. An Art stays hidden until triggered (<span class="cmd">⚜️ New Battle Art</span>); several directly counter monster tricks.</p>
+
+        <table class="codex-table">
+          <thead><tr><th>Stance</th><th>Effect</th><th>Art Wakes</th></tr></thead>
+          <tbody id="stances-tbody"></tbody>
+        </table>
+
+        <div class="marginalia">
+          <strong>Field Tip:</strong> Carrying more than two weapons matters once weaknesses appear—expand your Weapon Rack through Town Hall upgrades (up to 6 weapons at Town 9).
+        </div>
+      `
+    },
+    {
+      id: "b-monsters",
+      tabLabel: "II. Beasts",
+      title: "Known Monsters (I–V)",
+      folioLeft: "iii",
+      folioRight: "iv",
+      keywords: "glow slime spiny thistle thorns wailing shade scream misty lurker mist swamp mutant regrow heal",
+      leftHtml: `
+        <div class="kicker">Volume III · Bestiary Entries I–III</div>
+        <h2 class="chapter-title">Dungeon Beasts</h2>
+        <div class="taper-rule"></div>
+
+        <p style="font-size:12.5px;">You meet two monsters early and encounter more as you level. Each repeats its own 4-move pattern:</p>
+
+        <div id="monsters-left"></div>
+      `,
+      rightHtml: `
+        <div class="kicker">Volume III · Bestiary Entries IV–V</div>
+        <h2 class="chapter-title">Deeper Threats</h2>
+        <div class="taper-rule"></div>
+
+        <div id="monsters-right"></div>
+      `
+    },
+    {
+      id: "b-monarch",
+      tabLabel: "III. Monarch",
+      title: "The Thistle Monarch & Hidden Laws",
+      folioLeft: "v",
+      folioRight: "vi",
+      keywords: "thistle monarch pale monarch floor 10 thorn wall bloom wilt relic lv 53 hidden rules never tells you bestiary",
+      leftHtml: `
+        <div class="kicker">Volume III · Floor 10 Sovereign</div>
+        <h2 class="chapter-title">The Thistle Monarch</h2>
+        <div class="taper-rule"></div>
+
+        <p class="lead-para">
+          On some runs, the Thistle Monarch waits at the bottom of Floor 10. You face it with whatever HP Floors 1–9 left you, carrying <strong>one weapon</strong> for the entire fight and pre-selecting <strong>one stance for each of its three phases</strong>: <em>Thorn Wall</em> → <em>Bloom</em> → <em>Wilt</em>.
+        </p>
+
+        <div class="codex-box">
+          <div class="codex-box-title">Pale Monarch &amp; Relics</div>
+          <p style="margin-bottom:5px;"><strong>Pale Monarch:</strong> Your earliest Monarchs are always the colourless Pale variant. Later, Floor 1 warns <span class="cmd">A pale light waits below</span> on Pale runs so you can conserve HP.</p>
+          <p style="margin-bottom:5px;"><strong>Monarch's Relics (5 total):</strong> First kill in each new level stretch drops a small permanent Relic.</p>
+          <p style="margin-bottom:0;"><strong>Frequency:</strong> Raised by the <strong>Lv 53 Mastery</strong> unlock. Weak weapons shift as you level.</p>
+        </div>
+      `,
+      rightHtml: `
+        <div class="kicker">Volume III · Unwritten Laws</div>
+        <h2 class="chapter-title">What the Dungeon Hides</h2>
+        <div class="taper-rule"></div>
+
+        <p>Nightingale hides the <em>answer</em>, never the <em>rule</em>. The official guide intentionally conceals four things:</p>
+
+        <div class="codex-box">
+          <ol class="codex-list">
+            <li>Which weapons each monster is weak to, and when they shift.</li>
+            <li>What each Battle Art is called or does before you trigger it.</li>
+            <li>Exact probabilities behind rooms, Monarchs, Merchants, and traps.</li>
+            <li>Exact numeric caps behind rewards that run dry (you only see the story line).</li>
+          </ol>
+        </div>
+
+        <p style="font-size:12.5px;">Your personal finds are recorded in <strong>Field Notes</strong>, <strong>Field Journal</strong> (Town 6), and your private <strong>Bestiary</strong> page on <code>mazoku.cc</code>.</p>
+      `
+    }
+  ]
+};
+
+// Nightingale Dungeon — Multi-Book Field Library Engine
+// Manages 3 leather-bound volumes (Primer, Codex, Bestiary), fixed-size spreads,
+// cross-book Ctrl+K search, keyboard arrow page turning, theme memory & bookmarks.
+
+(function () {
+  const STORAGE_THEME = "nightingale_theme_v1";
+  const STORAGE_BOOKMARKS = "nightingale_bookmarks_v2";
+  const UPDATE_URL = "https://raw.githubusercontent.com/Krazyle/Nightingale-Dungeons/main/nightingale_handbook.html";
+
+  const BOOKS = [window.BOOK_PRIMER, window.BOOK_CODEX, window.BOOK_BESTIARY];
+  let activeBookId = BOOKS[0].id;
+  let activeSpreadId = BOOKS[0].spreads[0].id;
+  let bookmarks = []; // [{ bookId, spreadId }]
+  let searchIndex = [];
+
+  function getBook(id) {
+    return BOOKS.find(b => b.id === id) || BOOKS[0];
+  }
+
+  function loadPrefs() {
+    try {
+      if (localStorage.getItem(STORAGE_THEME) === "candlelit") {
+        document.body.classList.add("candlelit");
+      }
+      const saved = JSON.parse(localStorage.getItem(STORAGE_BOOKMARKS) || "[]");
+      if (Array.isArray(saved)) bookmarks = saved;
+    } catch (_) {}
+  }
+
+  function saveTheme() {
+    try {
+      localStorage.setItem(STORAGE_THEME, document.body.classList.contains("candlelit") ? "candlelit" : "parchment");
+    } catch (_) {}
+  }
+
+  function saveBookmarks() {
+    try {
+      localStorage.setItem(STORAGE_BOOKMARKS, JSON.stringify(bookmarks));
+    } catch (_) {}
+  }
+
+  function buildSearchIndex() {
+    const D = window.HANDBOOK_DATA;
+    searchIndex = [];
+
+    BOOKS.forEach(book => {
+      book.spreads.forEach(s => {
+        searchIndex.push({
+          title: `[${book.volume}] ${s.tabLabel} — ${s.title}`,
+          sub: s.keywords,
+          bookId: book.id,
+          spreadId: s.id
+        });
+      });
+    });
+
+    D.outcomes.forEach(o => searchIndex.push({
+      title: `[Codex] Ending: ${o.label}`,
+      sub: `${o.bag} · ${o.pay} · ${o.tickets}`,
+      bookId: "codex",
+      spreadId: "c-endings",
+      action: () => App.selectOutcome(o.id)
+    }));
+    D.pacts.forEach(p => searchIndex.push({ title: `[Codex] Pact: ${p.name}`, sub: p.desc, bookId: "codex", spreadId: "c-pacts" }));
+    D.tallyGifts.forEach(g => searchIndex.push({ title: `[Codex] Tally Gift: ${g.name}`, sub: g.desc, bookId: "codex", spreadId: "c-gifts" }));
+    D.townLevels.forEach((t, i) => searchIndex.push({
+      title: `[Codex] ${t.town}`,
+      sub: t.unlocks,
+      bookId: "codex",
+      spreadId: i < 5 ? "c-forge" : "c-town-late"
+    }));
+    D.bounties.forEach(b => searchIndex.push({ title: `[Codex] Bounty: ${b.name}`, sub: b.task, bookId: "codex", spreadId: "c-town-late" }));
+    D.lessons.forEach(l => searchIndex.push({ title: `[Codex] Lesson (${l.lv}): ${l.name}`, sub: "1,000–2,500 Bloodstones + 300 XP", bookId: "codex", spreadId: "c-honors" }));
+    D.mastery.forEach(m => searchIndex.push({ title: `[Codex] Mastery ${m.lv}`, sub: m.unlock, bookId: "codex", spreadId: "c-mastery" }));
+    D.glossary.forEach(g => searchIndex.push({ title: `[Codex] ${g.term}`, sub: g.def, bookId: "codex", spreadId: "c-resets" }));
+    D.monsters.forEach(m => searchIndex.push({ title: `[Bestiary] ${m.name}`, sub: m.trick, bookId: "bestiary", spreadId: "b-monsters" }));
+  }
+
+  function renderShelf() {
+    const shelf = document.getElementById("shelf-switcher");
+    shelf.innerHTML = BOOKS.map(b => `
+      <button id="shelf-${b.id}" class="book-spine-btn" onclick="App.openBook('${b.id}')">
+        ${b.volume} · ${b.title}
+      </button>
+    `).join("");
+  }
+
+  function renderBook(book) {
+    const cover = document.getElementById("leather-cover");
+    cover.className = `leather-cover ${book.themeClass}`;
+
+    const container = document.getElementById("book-spreads");
+    const railHeader = document.getElementById("index-rail-header");
+    const railList = document.getElementById("index-rail-list");
+
+    container.innerHTML = book.spreads.map((s, idx) => {
+      const prev = idx > 0 ? book.spreads[idx - 1] : null;
+      const next = idx < book.spreads.length - 1 ? book.spreads[idx + 1] : null;
+      return `
+        <div id="spread-${s.id}" class="spread" style="display:none;">
+          <article class="page page-left">
+            <div class="page-body">${s.leftHtml}</div>
+            <div class="folio">
+              ${prev ? `<button class="page-turn" onclick="App.openSpread('${prev.id}')">← ${prev.tabLabel}</button>` : `<span>${book.volume} · ${book.title}</span>`}
+              <span>— ${s.folioLeft} —</span>
+            </div>
+          </article>
+          <article class="page page-right">
+            <div class="page-body">${s.rightHtml}</div>
+            <div class="folio">
+              <span>— ${s.folioRight} —</span>
+              ${next ? `<button class="page-turn" onclick="App.openSpread('${next.id}')">${next.tabLabel} →</button>` : `<span>End of ${book.volume}</span>`}
+            </div>
+          </article>
+        </div>
+      `;
+    }).join("");
+
+    if (railHeader) {
+      railHeader.innerHTML = `
+        <div class="index-rail-vol">${book.volume}</div>
+        <div class="index-rail-title">${book.title}</div>
+      `;
+    }
+
+    if (railList) {
+      railList.innerHTML = book.spreads.map(s => `
+        <button id="tab-${s.id}" class="index-rail-btn" onclick="App.openSpread('${s.id}')">
+          <span>${s.tabLabel} — ${s.title}</span>
+          <span id="star-${s.id}" class="index-rail-star"></span>
+        </button>
+      `).join("");
+    }
+
+    populateActiveBookTables(book.id);
+  }
+
+  function populateActiveBookTables(bookId) {
+    const D = window.HANDBOOK_DATA;
+
+    if (bookId === "codex") {
+      // Run Outcomes
+      const outTabs = document.getElementById("outcome-tabs");
+      if (outTabs) {
+        outTabs.innerHTML = D.outcomes.map((o, i) => `
+          <button id="out-btn-${o.id}" class="ledger-btn ${i === 0 ? "active" : ""}" onclick="App.selectOutcome('${o.id}')">${o.label}</button>
+        `).join("");
+        App.selectOutcome(D.outcomes[0].id);
+      }
+
+      // Traps
+      const trapsEl = document.getElementById("traps-tbody");
+      if (trapsEl) {
+        trapsEl.innerHTML = D.traps.map(t => `
+          <tr><td><span class="cmd">${t.cmd}</span></td><td>${t.risk}</td><td><strong>${t.payout}</strong></td></tr>
+        `).join("");
+      }
+
+      // Balanced 19 Pacts across left & right pages
+      App.filterPacts("all");
+
+      // Tally Gifts
+      const giftsEl = document.getElementById("gifts-tbody");
+      if (giftsEl) {
+        giftsEl.innerHTML = D.tallyGifts.map(g => `
+          <tr><td><strong>${g.name}</strong></td><td>${g.desc}</td></tr>
+        `).join("");
+      }
+
+      // Town 1-5 & Town 6-10
+      const tEarly = document.getElementById("town-early-tbody");
+      if (tEarly) {
+        tEarly.innerHTML = D.townLevels.slice(0, 5).map(t => `
+          <tr><td><strong>${t.town}</strong></td><td>${t.unlocks}</td></tr>
+        `).join("");
+      }
+      const tLate = document.getElementById("town-late-tbody");
+      if (tLate) {
+        tLate.innerHTML = D.townLevels.slice(5).map(t => `
+          <tr><td><strong>${t.town}</strong></td><td>${t.unlocks}</td></tr>
+        `).join("");
+      }
+
+      // Bounties & Lessons
+      const bntEl = document.getElementById("bounties-tbody");
+      if (bntEl) {
+        bntEl.innerHTML = D.bounties.map(b => `
+          <tr><td style="width:28%;"><strong>${b.name}</strong></td><td>${b.task}</td></tr>
+        `).join("");
+      }
+      const lesEl = document.getElementById("lessons-tbody");
+      if (lesEl) {
+        lesEl.innerHTML = D.lessons.map(l => `
+          <tr><td><strong>${l.lv}</strong></td><td>${l.name}</td></tr>
+        `).join("");
+      }
+
+      // Mastery split cleanly across Early (1-10) & Late (11-20)
+      const masEarly = document.getElementById("mastery-early-tbody");
+      if (masEarly) {
+        masEarly.innerHTML = D.mastery.slice(0, 10).map(m => `
+          <tr><td><strong>${m.lv}</strong></td><td>${m.unlock}</td></tr>
+        `).join("");
+      }
+      const masLate = document.getElementById("mastery-late-tbody");
+      if (masLate) {
+        masLate.innerHTML = D.mastery.slice(10).map(m => `
+          <tr><td><strong>${m.lv}</strong></td><td>${m.unlock}</td></tr>
+        `).join("");
+      }
+
+      // Milestones
+      const msB = document.getElementById("ms-banked-tbody");
+      if (msB) {
+        msB.innerHTML = D.milestonesBanked.map(m => `
+          <tr><td style="width:36%;"><strong>${m.count} runs</strong></td><td>${m.reward}</td></tr>
+        `).join("");
+      }
+      const msM = document.getElementById("ms-monarch-tbody");
+      if (msM) {
+        msM.innerHTML = D.milestonesMonarch.map(m => `
+          <tr><td style="width:36%;"><strong>${m.count} kills</strong></td><td>${m.reward}</td></tr>
+        `).join("");
+      }
+
+      // Glossary (all unique terms)
+      const glEl = document.getElementById("glossary-tbody");
+      if (glEl) {
+        glEl.innerHTML = D.glossary.map(g => `
+          <tr><td style="width:34%;"><strong>${g.term}</strong></td><td>${g.def}</td></tr>
+        `).join("");
+      }
+    }
+
+    if (bookId === "bestiary") {
+      const stancesEl = document.getElementById("stances-tbody");
+      if (stancesEl) {
+        stancesEl.innerHTML = D.stances.map(s => `
+          <tr><td><span class="cmd">${s.cmd}</span></td><td>${s.effect}</td><td>${s.artTier}</td></tr>
+        `).join("");
+      }
+
+      const mLeft = document.getElementById("monsters-left");
+      const mRight = document.getElementById("monsters-right");
+      const renderBeast = m => `
+        <div class="beast-entry">
+          <div class="beast-name">${m.name}</div>
+          <p style="margin:0; font-size:12.5px;">${m.trick}</p>
+        </div>
+      `;
+      if (mLeft) mLeft.innerHTML = D.monsters.slice(0, 3).map(renderBeast).join("");
+      if (mRight) mRight.innerHTML = D.monsters.slice(3).map(renderBeast).join("");
+    }
+  }
+
+  function renderBookmarks() {
+    const strip = document.getElementById("bookmark-strip");
+    const starBtn = document.getElementById("btn-bookmark");
+    const isStarred = bookmarks.some(b => b.bookId === activeBookId && b.spreadId === activeSpreadId);
+
+    starBtn.textContent = isStarred ? "★ Bookmarked" : "☆ Bookmark";
+    starBtn.classList.toggle("starred", isStarred);
+
+    // Update stars inside the left index rail
+    const curBook = getBook(activeBookId);
+    curBook.spreads.forEach(s => {
+      const st = document.getElementById(`star-${s.id}`);
+      if (st) {
+        const pinned = bookmarks.some(b => b.bookId === activeBookId && b.spreadId === s.id);
+        st.textContent = pinned ? "★" : "";
+      }
+    });
+
+    if (bookmarks.length === 0) {
+      strip.classList.remove("visible");
+      strip.innerHTML = "";
+      return;
+    }
+
+    strip.classList.add("visible");
+    strip.innerHTML = `<span>Pinned:</span>` + bookmarks.map(bm => {
+      const book = getBook(bm.bookId);
+      const sp = book.spreads.find(x => x.id === bm.spreadId);
+      if (!sp) return "";
+      return `<button class="bm-chip" onclick="App.openBook('${book.id}', '${sp.id}')">★ ${book.volume} ${sp.tabLabel}</button>`;
+    }).join("");
+  }
+
+  function updateShelfActive() {
+    BOOKS.forEach(b => {
+      const btn = document.getElementById(`shelf-${b.id}`);
+      if (!btn) return;
+      btn.className = "book-spine-btn";
+      if (b.id === activeBookId) btn.classList.add(`active-${b.id}`);
+    });
+  }
+
+  window.App = {
+    openBook(bookId, spreadId) {
+      const book = getBook(bookId);
+      const needRender = activeBookId !== book.id || !document.getElementById(`spread-${book.spreads[0].id}`);
+      activeBookId = book.id;
+      if (needRender) renderBook(book);
+      updateShelfActive();
+      App.openSpread(spreadId || book.spreads[0].id);
+    },
+
+    openSpread(spreadId) {
+      const book = getBook(activeBookId);
+      const target = book.spreads.find(s => s.id === spreadId) || book.spreads[0];
+      activeSpreadId = target.id;
+      book.spreads.forEach(s => {
+        const el = document.getElementById(`spread-${s.id}`);
+        const tab = document.getElementById(`tab-${s.id}`);
+        if (el) el.style.display = s.id === activeSpreadId ? "grid" : "none";
+        if (tab) tab.classList.toggle("active", s.id === activeSpreadId);
+      });
+      renderBookmarks();
+    },
+
+    flipPage(delta) {
+      const book = getBook(activeBookId);
+      const idx = book.spreads.findIndex(s => s.id === activeSpreadId);
+      const nextIdx = idx + delta;
+      if (nextIdx >= 0 && nextIdx < book.spreads.length) {
+        App.openSpread(book.spreads[nextIdx].id);
+      }
+    },
+
+    selectOutcome(id) {
+      const D = window.HANDBOOK_DATA.outcomes;
+      const item = D.find(o => o.id === id) || D[0];
+      document.querySelectorAll("#outcome-tabs .ledger-btn").forEach(b => b.classList.remove("active"));
+      const btn = document.getElementById(`out-btn-${item.id}`);
+      if (btn) btn.classList.add("active");
+      const box = document.getElementById("outcome-box");
+      if (!box) return;
+      box.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <div class="codex-box-title" style="margin:0;">Expedition Ledger</div>
+          <span class="stamp">${item.stamp}</span>
+        </div>
+        <div class="outcome-grid">
+          <div><div class="outcome-label">Run Bag</div><div class="outcome-val">${item.bag}</div></div>
+          <div><div class="outcome-label">Path Pay</div><div class="outcome-val">${item.pay}</div></div>
+          <div><div class="outcome-label">Tickets &amp; Gu</div><div class="outcome-val">${item.tickets}</div></div>
+          <div><div class="outcome-label">Credit</div><div class="outcome-val">${item.credit}</div></div>
+        </div>
+        <p style="margin:9px 0 0; padding-top:7px; border-top:1px solid var(--rule); color:var(--ink-soft); font-size:12px;">${item.note}</p>
+      `;
+    },
+
+    filterPacts(cat, btn) {
+      if (btn) {
+        document.querySelectorAll("#pact-filter-tabs .ledger-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+      }
+      const rows = window.HANDBOOK_DATA.pacts.filter(p => cat === "all" || p.cat === cat);
+      // Balance visual height: left page holds the filter bar, so put 8 on left when showing all 19
+      const split = rows.length === 19 ? 8 : Math.ceil(rows.length / 2);
+      const leftRows = rows.slice(0, split);
+      const rightRows = rows.slice(split);
+
+      const leftEl = document.getElementById("pacts-left-tbody");
+      const rightEl = document.getElementById("pacts-right-tbody");
+      if (leftEl) leftEl.innerHTML = leftRows.map(p => `<tr><td><strong>${p.name}</strong></td><td>${p.desc}</td></tr>`).join("");
+      if (rightEl) {
+        rightEl.innerHTML = rightRows.length
+          ? rightRows.map(p => `<tr><td><strong>${p.name}</strong></td><td>${p.desc}</td></tr>`).join("")
+          : `<tr><td colspan="2" style="color:var(--ink-faint); font-style:italic;">All matching Pacts shown on the facing page.</td></tr>`;
+      }
+    },
+
+    toggleIndex() {
+      const rail = document.getElementById("index-rail");
+      const btn = document.getElementById("btn-index");
+      const collapsed = rail.classList.toggle("collapsed");
+      btn.textContent = collapsed ? "Show Index" : "Hide Index";
+    },
+
+    async checkUpdate() {
+      const btn = document.getElementById("btn-update");
+      if (!btn || !window.__TAURI__ || !window.__TAURI__.core) return;
+      btn.disabled = true;
+      btn.textContent = "Checking…";
+      try {
+        const res = await fetch(UPDATE_URL + "?t=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const html = await res.text();
+        if (!html.trim().startsWith("<!DOCTYPE html>") || !html.includes("Nightingale Dungeon")) {
+          throw new Error("Invalid handbook file");
+        }
+        await window.__TAURI__.core.invoke("save_update", { html });
+        btn.textContent = "Updated!";
+        setTimeout(() => location.reload(), 500);
+      } catch (err) {
+        btn.textContent = "Update failed";
+        btn.title = String(err && err.message ? err.message : err);
+        setTimeout(() => {
+          btn.textContent = "Update";
+          btn.disabled = false;
+        }, 2500);
+      }
+    },
+
+    toggleTheme() {
+      const dark = document.body.classList.toggle("candlelit");
+      document.getElementById("theme-btn").textContent = dark ? "Parchment" : "Candlelit";
+      saveTheme();
+    },
+
+    toggleBookmark() {
+      const idx = bookmarks.findIndex(b => b.bookId === activeBookId && b.spreadId === activeSpreadId);
+      if (idx >= 0) bookmarks.splice(idx, 1);
+      else bookmarks.push({ bookId: activeBookId, spreadId: activeSpreadId });
+      saveBookmarks();
+      renderBookmarks();
+    },
+
+    doSearch() {
+      const input = document.getElementById("quick-search");
+      const box = document.getElementById("search-results");
+      const q = input.value.trim().toLowerCase();
+      if (!q) { box.style.display = "none"; return; }
+
+      const hits = searchIndex.filter(x =>
+        x.title.toLowerCase().includes(q) || x.sub.toLowerCase().includes(q)
+      ).slice(0, 12);
+
+      box.innerHTML = hits.map((h, i) => `
+        <button class="search-item" data-hit="${i}">
+          <div class="search-item-title">${h.title}</div>
+          <div class="search-item-sub">${h.sub}</div>
+        </button>
+      `).join("") || `<div style="padding:8px; font-size:12px; color:var(--ink-faint);">No matching entries across any volume.</div>`;
+
+      box.querySelectorAll(".search-item").forEach((btn, idx) => {
+        btn.addEventListener("click", () => {
+          const hit = hits[idx];
+          App.openBook(hit.bookId, hit.spreadId);
+          if (hit.action) hit.action();
+          box.style.display = "none";
+          input.value = "";
+        });
+      });
+
+      box.style.display = "block";
+    }
+  };
+
+  // Init
+  loadPrefs();
+  document.getElementById("theme-btn").textContent = document.body.classList.contains("candlelit") ? "Parchment" : "Candlelit";
+  if (window.__TAURI__ && window.__TAURI__.core) {
+    const updBtn = document.getElementById("btn-update");
+    if (updBtn) updBtn.style.display = "inline-block";
+  }
+  buildSearchIndex();
+  renderShelf();
+  App.openBook(BOOKS[0].id);
+
+  // Close search on outside click; keyboard shortcuts (Ctrl+K, Esc, Left/Right arrows)
+  document.addEventListener("click", e => {
+    if (!e.target.closest(".search-wrap")) {
+      document.getElementById("search-results").style.display = "none";
+    }
+  });
+
+  window.addEventListener("keydown", e => {
+    const inInput = document.activeElement && document.activeElement.tagName === "INPUT";
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      const inp = document.getElementById("quick-search");
+      inp.focus();
+      inp.select();
+    } else if (e.key === "Escape") {
+      document.getElementById("search-results").style.display = "none";
+    } else if (!inInput && e.key === "ArrowLeft") {
+      App.flipPage(-1);
+    } else if (!inInput && e.key === "ArrowRight") {
+      App.flipPage(1);
+    }
+  });
+})();
+
+  </script>
+</body>
+</html>

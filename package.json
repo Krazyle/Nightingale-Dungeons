@@ -1,0 +1,10 @@
+{
+  "name": "nightingale-handbook",
+  "version": "1.0.0",
+  "description": "Nightingale Dungeon — Adventurer's Field Journal (Modular offline HTML & Tauri desktop app)",
+  "private": true,
+  "scripts": {
+    "build:html": "node scripts/build-html.mjs",
+    "build:exe": "node scripts/build-html.mjs && cargo build --release --manifest-path src-tauri/Cargo.toml"
+  }
+}
