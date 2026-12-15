@@ -109,10 +109,10 @@ window.HANDBOOK_DATA = {
   ],
 
   tallyGifts: [
-    { name: "Monarch's Purse", desc: "+1 Gu on Monarch kill · 2/day.", observed: "3–45, 451–700 (spot: 2,667–2,957)" },
-    { name: "Spare Stub", desc: "+1 Starter ticket on bank · 3/day (from bonus Starter pool of 6).", observed: "261–450 (spot: 4,057–5,600)" },
-    { name: "Cinder Pouch", desc: "+3 Coal, +3 Blood Core on bank (each if found in run).", observed: "46–90, ~1,008–1,500 (spot: 7,478–11,998)" },
-    { name: "Forager's Bundle", desc: "+4 Aloe, +4 Dirt, +1 Lurker Teeth on bank (each if found).", observed: "151–260 (spot: 3,018–4,000)" },
+    { name: "Monarch's Purse", desc: "+1 Gu on Monarch kill · 2/day.", observed: "3–45, 451–700" },
+    { name: "Spare Stub", desc: "+1 Starter ticket on bank · 3/day (from bonus Starter pool of 6).", observed: "261–450" },
+    { name: "Cinder Pouch", desc: "+3 Coal, +3 Blood Core on bank (each if found in run).", observed: "46–90, ~1,008–1,500" },
+    { name: "Forager's Bundle", desc: "+4 Aloe, +4 Dirt, +1 Lurker Teeth on bank (each if found).", observed: "151–260" },
     { name: "Quartermaster's Crate", desc: "+5 Wood, Stone, Iron Scraps, Bones on bank (each if found).", observed: "91–150, 701–~1,000, ~1,551–2,118+" }
   ],
 
