@@ -87,33 +87,33 @@ window.HANDBOOK_DATA = {
   ],
 
   pacts: [
-    { name: "Rich Veins", cat: "veins", desc: "More veins in Corridors, Chests, and Reliquaries." },
-    { name: "Prospector", cat: "veins", desc: "+60% Crystal, Coal, Blood Core, and Obsidian Ore from veins." },
-    { name: "Woodcutter", cat: "veins", desc: "Axe veins pay +80%." },
-    { name: "Trophy Hunter", cat: "veins", desc: "Monster and Monarch drops ×2.5." },
-    { name: "Reliquary Key", cat: "veins", desc: "More Reliquaries, richer inside (a Lockpick is still needed)." },
-    { name: "Ticket Scent", cat: "tickets", desc: "+2 Starter tickets per banked run." },
-    { name: "Altar's Call", cat: "tickets", desc: "Guarantees an Altar on floors 4–7; +1 Starter ticket there." },
-    { name: "Trader's Trail", cat: "tickets", desc: "Announces an Altar on the floor; Chest exits are marked ✨." },
-    { name: "Merchant's Favour", cat: "boss", desc: "Preview the next Merchant's 5 items; barter at the stall." },
-    { name: "Champion's Gate", cat: "boss", desc: "No Monarch this run? A covered door may open after Floor 9." },
-    { name: "Battle Lore", cat: "xp", desc: "Monster kills pay +70% XP." },
-    { name: "Chronicler", cat: "xp", desc: "Banked runs pay +25% XP." },
-    { name: "Lure", cat: "rooms", desc: "More Monster rooms (40%); cleared rooms often hold a second vein." },
-    { name: "Repel", cat: "rooms", desc: "Fewer Monster rooms (10%); Corridors often hold a third vein." },
-    { name: "Light Feet", cat: "info", desc: "Trap exits are marked 🪤; Hammer disarms pay more." },
-    { name: "Safe Passage", cat: "info", desc: "Shows Danger Read (Safe, Risky, or Deadly) before each fight." },
-    { name: "Danger Sense", cat: "info", desc: "Below 50% HP, Monster exits are marked ⚔️ and Chest exits ✨." },
-    { name: "Keen Eye", cat: "info", desc: "On floors 2–7, one exit per floor reveals its room." },
-    { name: "Hindsight", cat: "info", desc: "Compares each fight with your best one; Reliquary exits marked." }
+    { name: "Rich Veins", cat: "veins", combos: "C+C+C · R+SSR+UR", desc: "Corridor, Chest & Reliquary rooms hold 2.6 veins on avg vs. 2.0 (+30%)." },
+    { name: "Prospector", cat: "veins", combos: "R+R+SR · SR+SSR+SSR", desc: "+60% Crystal, Coal, Blood Core, and Obsidian Ore from every vein." },
+    { name: "Woodcutter", cat: "veins", combos: "C+SR+SR · R+SR+SSR", desc: "Axe veins (Ancient Timber, Resin Node, Bramble Thicket) pay +80%." },
+    { name: "Trophy Hunter", cat: "veins", combos: "C+UR+UR · SR+SR+SR", desc: "Monster & Monarch drops ×2.5 (except Lurker Teeth); +1 Gu per Monarch kill." },
+    { name: "Reliquary Key", cat: "veins", combos: "R+R+SSR · R+UR+UR", desc: "Reliquary chance 4%→8%/floor (Lockpick needed); +4 Crystal, +3 Iron Scraps." },
+    { name: "Ticket Scent", cat: "tickets", combos: "C+C+SR · R+SR+UR", desc: "Each banked run pays 2 bonus Starter tickets." },
+    { name: "Altar's Call", cat: "tickets", combos: "C+C+SSR · SR+UR+UR", desc: "Guarantees an Altar on floors 4–7; +1 Starter ticket in that room." },
+    { name: "Trader's Trail", cat: "tickets", combos: "C+R+R · C+SSR+UR", desc: "Announces an Altar on the floor; Chest exits marked all week." },
+    { name: "Merchant's Favour", cat: "boss", combos: "C+R+SR · SR+SR+SSR", desc: "1–2% Merchant chance/floor; previews the 5 items next Merchant buys." },
+    { name: "Champion's Gate", cat: "boss", combos: "C+C+UR · UR+UR+UR", desc: "If no Monarch on Floor 10, covered Floor 9 door opens 60% of the time (~39% of runs)." },
+    { name: "Battle Lore", cat: "xp", combos: "SSR+SSR+SSR", desc: "Monster & boss kills pay +70% XP (banked/Champion/Bounty/Lesson XP unchanged)." },
+    { name: "Chronicler", cat: "xp", combos: "SR+SSR+UR", desc: "Banked runs pay +25% of their own banked XP." },
+    { name: "Lure", cat: "rooms", combos: "C+R+SSR · C+SR+UR", desc: "Monster rooms 25%→40% (Corridors 44%→29%); 50% chance of 2nd vein after kill." },
+    { name: "Repel", cat: "rooms", combos: "C+R+UR · C+SR+SSR", desc: "Monster rooms 25%→10% (Corridors 44%→59%); 12% chance of 3rd vein in Corridors." },
+    { name: "Light Feet", cat: "info", combos: "R+R+R · R+SSR+SSR", desc: "Trap exits marked; Hammer disarm pays +25 points of its pot." },
+    { name: "Safe Passage", cat: "info", combos: "R+SR+SR · SR+SR+UR", desc: "Danger Read (Safe / Risky / Deadly) before fights; warns if next fight may end run." },
+    { name: "Danger Sense", cat: "info", combos: "C+SSR+SSR · SSR+UR+UR", desc: "Below 50% HP, Monster exits marked; Chest exits marked at any HP." },
+    { name: "Keen Eye", cat: "info", combos: "C+C+R · SSR+SSR+UR", desc: "Exit Sight: on floors 2–7, one exit per floor reveals its room." },
+    { name: "Hindsight", cat: "info", combos: "R+R+UR", desc: "Compares fight to your best; notes if an undiscovered Battle Art is awake on weapon." }
   ],
 
   tallyGifts: [
-    { name: "Monarch's Purse", desc: "+1 Gu on each of the first 2 Monarch kills of the day." },
-    { name: "Spare Stub", desc: "+1 Starter ticket on each of the first 3 banked runs of the day." },
-    { name: "Cinder Pouch", desc: "+3 Coal, +3 Blood Core per banked run (each if found in the run)." },
-    { name: "Forager's Bundle", desc: "+1 Lurker Teeth, +4 Aloe, +4 Dirt (each if found in the run)." },
-    { name: "Quartermaster's Crate", desc: "+5 Wood, Stone, Iron Scraps, Bones (each if found)." }
+    { name: "Monarch's Purse", desc: "+1 Gu on Monarch kill · 2/day.", observed: "453–690, 2,667–2,957" },
+    { name: "Spare Stub", desc: "+1 Starter ticket on bank · 3/day (from bonus Starter pool of 6).", observed: "282–330, 4,057–5,600" },
+    { name: "Cinder Pouch", desc: "+3 Coal, +3 Blood Core on bank (each if found in run).", observed: "63, 89, 7,478" },
+    { name: "Forager's Bundle", desc: "+4 Aloe, +4 Dirt, +1 Lurker Teeth on bank (each if found).", observed: "152–253, 3,018–3,528" },
+    { name: "Quartermaster's Crate", desc: "+5 Wood, Stone, Iron Scraps, Bones on bank (each if found).", observed: "102, 734–2,118, 6,300" }
   ],
 
   townLevels: [

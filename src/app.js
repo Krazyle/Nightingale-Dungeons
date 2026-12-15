@@ -61,8 +61,8 @@
       spreadId: "c-endings",
       action: () => App.selectOutcome(o.id)
     }));
-    D.pacts.forEach(p => searchIndex.push({ title: `[Codex] Pact: ${p.name}`, sub: p.desc, bookId: "codex", spreadId: "c-pacts" }));
-    D.tallyGifts.forEach(g => searchIndex.push({ title: `[Codex] Tally Gift: ${g.name}`, sub: g.desc, bookId: "codex", spreadId: "c-gifts" }));
+    D.pacts.forEach(p => searchIndex.push({ title: `[Codex] Pact: ${p.name}`, sub: `${p.combos} — ${p.desc}`, bookId: "codex", spreadId: "c-pacts" }));
+    D.tallyGifts.forEach(g => searchIndex.push({ title: `[Codex] Tally Gift: ${g.name}`, sub: `${g.desc} (Observed: ${g.observed})`, bookId: "codex", spreadId: "c-gifts" }));
     D.townLevels.forEach((t, i) => searchIndex.push({
       title: `[Codex] ${t.town}`,
       sub: t.unlocks,
@@ -163,7 +163,10 @@
       const giftsEl = document.getElementById("gifts-tbody");
       if (giftsEl) {
         giftsEl.innerHTML = D.tallyGifts.map(g => `
-          <tr><td><strong>${g.name}</strong></td><td>${g.desc}</td></tr>
+          <tr>
+            <td><strong>${g.name}</strong><div class="pact-combos">Observed: ${g.observed}</div></td>
+            <td>${g.desc}</td>
+          </tr>
         `).join("");
       }
 
@@ -363,10 +366,16 @@
 
       const leftEl = document.getElementById("pacts-left-tbody");
       const rightEl = document.getElementById("pacts-right-tbody");
-      if (leftEl) leftEl.innerHTML = leftRows.map(p => `<tr><td><strong>${p.name}</strong></td><td>${p.desc}</td></tr>`).join("");
+      const renderPactRow = p => `
+        <tr>
+          <td><strong>${p.name}</strong><div class="pact-combos">${p.combos}</div></td>
+          <td>${p.desc}</td>
+        </tr>
+      `;
+      if (leftEl) leftEl.innerHTML = leftRows.map(renderPactRow).join("");
       if (rightEl) {
         rightEl.innerHTML = rightRows.length
-          ? rightRows.map(p => `<tr><td><strong>${p.name}</strong></td><td>${p.desc}</td></tr>`).join("")
+          ? rightRows.map(renderPactRow).join("")
           : `<tr><td colspan="2" style="color:var(--ink-faint); font-style:italic;">All matching Pacts shown on the facing page.</td></tr>`;
       }
     },

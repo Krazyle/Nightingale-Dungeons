@@ -604,6 +604,14 @@ table.codex-table td {
   vertical-align: top;
 }
 
+.pact-combos {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 9.5px;
+  color: var(--gold);
+  margin-top: 1px;
+  line-height: 1.25;
+}
+
 .ledger-tabs {
   display: flex;
   flex-wrap: wrap;
