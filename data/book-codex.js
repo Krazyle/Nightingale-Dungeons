@@ -142,7 +142,7 @@ window.BOOK_CODEX = {
         <h2 class="chapter-title">The Five Tally Gifts</h2>
         <div class="taper-rule"></div>
 
-        <p>Your <strong>Tally</strong> is the sum of your three cards' print numbers (<strong>CM prints count as 1</strong>). Sums cycle non-linearly across ranges; confirm your active Gift in the Edit preview:</p>
+        <p>Your <strong>Tally</strong> is the sum of your three cards' print numbers (<strong>CM = 1</strong>). Bounds <code>3–700</code> are exact; higher ranges show verified checkpoints:</p>
 
         <table class="codex-table">
           <thead><tr><th style="width:38%;">Tally Gift</th><th>Bonus on Bank</th></tr></thead>
